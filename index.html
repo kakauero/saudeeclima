@@ -4,117 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contribuições Saúde e Clima – Rede Saúde e Clima Brasil</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f2f6f5; --surface:#ffffff; --ink:#10282c; --muted:#4b6165; --line:#d2dfdd;
-  --accent:#0a6b6f; --accent-ink:#ffffff; --accent-soft:#dff0ee; --amber:#8a5200; --amber-soft:#fff1d6;
-  --err:#b3261e; --err-soft:#fde8e6; --ok:#26734a; --ok-soft:#e1f3e8;
+  --bg:#f5f2ea; --surface:#ffffff; --ink:#12302d; --muted:#556a67; --line:#dcd8cc; --line-soft:#ebe8de;
+  --forest:#0b4f4a; --forest-2:#0f6b63; --leaf:#2f8f6b; --accent:#0b5d57; --accent-ink:#ffffff; --accent-soft:#e1f0ec;
+  --sun:#f2b84b; --sun-soft:#fff2d2; --sun-ink:#6e4300; --clay:#c2562b;
+  --err:#b3261e; --err-soft:#fde8e6; --ok:#1f6e46; --ok-soft:#e0f3e8;
   --font-display:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif;
   --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 1px 2px rgba(18,48,45,.06),0 8px 24px rgba(18,48,45,.07);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;min-height:100%}
-h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:18px;line-height:1.55;min-height:100%;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;text-wrap:balance;margin:0;letter-spacing:-.01em}
 button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-.top-in{display:flex;flex-direction:column;gap:6px;padding:10px 16px 8px;max-width:760px;margin:0 auto}
-.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
-.brand strong{font-family:var(--font-display);color:var(--ink);font-size:15px}
-.bar{height:6px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
-.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.dots{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:thin}
-.dot{flex:0 0 auto;min-width:34px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
-.dot[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.dot.seen{color:var(--accent);border-color:var(--accent)}
-.dot.seen[aria-current="step"]{color:var(--accent-ink)}
-main{padding:20px 0 140px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
-.eyebrow{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-bottom:6px}
-.step-title{font-size:28px;margin-bottom:6px}
-.step-intro{color:var(--muted);margin:0 0 14px}
-.fields{display:flex;flex-direction:column;gap:22px;margin-top:18px}
-.field[hidden]{display:none}
-.q{display:block;font-weight:600;margin-bottom:4px}
-.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--amber-soft);color:var(--amber);font-size:12px;font-weight:700;vertical-align:2px}
-.hint{display:block;color:var(--muted);font-size:15px;margin:0 0 8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 5px var(--forest)}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;flex-direction:column;gap:8px;padding:10px 16px 10px;max-width:780px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.brand .logo{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;color:var(--forest);font-size:15px;white-space:nowrap;min-width:0}
+#eta{white-space:nowrap;font-size:13px;flex:0 0 auto}
+.brand .logo svg{flex:0 0 auto}
+.stepper{display:flex;align-items:center;gap:6px}
+.dot{flex:1 1 0;min-width:0;height:34px;border-radius:99px;border:0;background:var(--line-soft);font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.dot.seen{background:var(--accent-soft);color:var(--forest)}
+.dot[aria-current="step"]{background:var(--forest);color:#fff}
+.bar{height:4px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--sun));transition:width .3s}
+main.wrap{padding:18px 16px 150px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:var(--shadow)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--leaf);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.step-title{font-size:32px;margin-bottom:10px;color:var(--forest)}
+.step-intro{color:var(--muted);margin:0 0 6px;font-size:18px}
+.fields{display:flex;flex-direction:column;gap:26px;margin-top:22px}
+.q{display:block;font-weight:700;font-size:18px;margin-bottom:4px;line-height:1.35}
+.tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:var(--sun-soft);color:var(--sun-ink);font-size:12px;font-weight:700;vertical-align:2px;letter-spacing:.02em}
+.tag.soft{background:var(--line-soft);color:var(--muted)}
+.hint{display:block;color:var(--muted);font-size:15.5px;margin:0 0 9px;line-height:1.45}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0}
-input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:17px}
-textarea{resize:vertical;min-height:92px}
-input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,textarea:focus{border-color:var(--accent);background:var(--surface)}
-.count{display:block;text-align:right;font-size:13px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
-.opts{display:flex;flex-direction:column;gap:8px}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:17.5px;transition:border-color .15s,box-shadow .15s}
+textarea{resize:vertical;min-height:100px}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,textarea:focus{border-color:var(--forest-2);box-shadow:0 0 0 4px var(--accent-soft);outline:0}
+::placeholder{color:#8a9a97}
+.count{display:block;text-align:right;font-size:13px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b9c9c5}
+.opt:has(input:checked){border-color:var(--forest-2);background:var(--accent-soft)}
 .opt:has(input:disabled){opacity:.5;cursor:not-allowed}
-.opt input{margin-top:4px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--accent)}
-.opt .mark{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-left:6px;vertical-align:1px}
-.other-in{margin-top:6px}
-.limit{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 8px;font-variant-numeric:tabular-nums}
-.err{display:none;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--err-soft);color:var(--err);font-size:15px;font-weight:600}
+.opt input{margin-top:4px;width:20px;height:20px;flex:0 0 auto;accent-color:var(--forest)}
+.opt .mark{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);margin-left:8px;vertical-align:1px;box-shadow:0 0 0 2px var(--sun-soft)}
+.other-in{margin-top:2px}
+.limit{font-size:14px;font-weight:700;color:var(--forest);margin:0 0 9px;font-variant-numeric:tabular-nums}
+.err{display:none;margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--err-soft);color:var(--err);font-size:15px;font-weight:600}
 .field.bad .err{display:block}
 .field.bad input[type=text],.field.bad input[type=email],.field.bad input[type=tel],.field.bad textarea{border-color:var(--err)}
-.group-title{font-size:21px;padding-top:10px;border-top:2px solid var(--line)}
-.note{padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-size:16px}
-.note.warn{background:var(--amber-soft)}
-.note.good{background:var(--ok-soft)}
-.note p{margin:0 0 6px}.note p:last-child{margin:0}
-.mrow{padding:12px 0;border-top:1px solid var(--line)}
-.mrow:first-child{border-top:0}
-.mname{font-weight:600}
-.mdesc{font-size:15px;color:var(--muted);margin-bottom:8px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-@media (min-width:640px){.seg{grid-template-columns:repeat(4,1fr)}}
-.seg label{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;font-size:15px;background:var(--bg);min-height:42px}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
-.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
-.mprog{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
-.pick{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.chip:disabled{opacity:.45;cursor:not-allowed}
-.rank{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.rank li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--accent-soft)}
-.rank .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums}
-.rank .t{flex:1;font-weight:600}
-.mini{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px}
+.field.bad .opt{border-color:#e6b8b3}
+.prio-h{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:2px dashed var(--line)}
+.prio-h .num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:19px}
+.prio-h h3{font-size:23px;color:var(--forest)}
+.field:first-child>.prio-h{border-top:0;padding-top:0}
+.note{padding:14px 16px;border-radius:16px;background:var(--accent-soft);font-size:16.5px;border-left:5px solid var(--leaf)}
+.note.warn{background:var(--sun-soft);border-left-color:var(--sun)}
+.note.good{background:var(--ok-soft);border-left-color:var(--ok)}
+.note p{margin:0 0 7px}.note p:last-child{margin:0}
+.note strong{color:var(--forest)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.copt{position:relative;text-align:left;display:flex;flex-direction:column;gap:3px;padding:13px 14px 13px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.copt:hover{border-color:#b9c9c5}
+.copt[aria-pressed="true"]{border-color:var(--forest-2);background:var(--accent-soft);padding-right:52px}
+.copt:disabled{opacity:.45;cursor:not-allowed}
+.copt .cname{font-weight:700;line-height:1.3}
+.copt .cdesc{font-size:14.5px;color:var(--muted);line-height:1.4}
+.copt .badge{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--font-display)}
+.rank{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rank li{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;background:var(--accent-soft)}
+.rank .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:800;font-variant-numeric:tabular-nums}
+.rank .t{flex:1;font-weight:700;line-height:1.3}
+.mini{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
 .mini:disabled{opacity:.35;cursor:not-allowed}
-.prop{padding:12px 0;border-top:1px solid var(--line)}
+.mrow{padding:14px 0;border-top:1px solid var(--line-soft)}
+.mrow:first-child{border-top:0}
+.mname{font-weight:700;color:var(--forest)}
+.mdesc{font-size:15px;color:var(--muted);margin-bottom:9px;line-height:1.4}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media (min-width:640px){.seg{grid-template-columns:repeat(4,1fr)}}
+.seg label{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;line-height:1.25;background:#fff;min-height:46px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:hover{border-color:#b9c9c5}
+.seg label:has(input:checked){background:var(--forest);border-color:var(--forest);color:#fff;font-weight:700}
+.seg label:has(input:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+.mprog{font-size:14px;font-weight:700;color:var(--forest);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.flist{margin:4px 0 0;padding-left:20px}.flist li{margin:2px 0}
+.prop{padding:14px 0;border-top:1px solid var(--line-soft)}
 .prop:first-child{border-top:0}
-.prop .tt{font-weight:700;color:var(--accent);margin-bottom:6px}
+.prop .tt{font-weight:700;color:var(--forest);margin-bottom:7px}
 .review{display:flex;flex-direction:column;gap:8px}
-.rline{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;background:var(--bg);font-size:15px}
+.rline{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:16px}
 .rline.miss{background:var(--err-soft);color:var(--err);font-weight:600}
-.rline.okk{background:var(--ok-soft);color:var(--ok);font-weight:600}
-.link{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:6}
-.nav-in{max-width:760px;margin:0 auto;padding:10px 16px 10px;display:flex;gap:10px;align-items:center}
-.btn{min-height:46px;padding:0 18px;border-radius:11px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font-weight:700;cursor:pointer}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.rline.okk{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.link{background:none;border:0;padding:0;color:var(--forest-2);font-weight:700;text-decoration:underline;cursor:pointer}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:6}
+.nav-in{max-width:780px;margin:0 auto;padding:11px 16px calc(11px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.btn{min-height:50px;padding:0 22px;border-radius:99px;border:2px solid var(--forest);background:#fff;color:var(--forest);font-weight:700;cursor:pointer;transition:transform .1s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--forest);color:#fff;box-shadow:0 4px 14px rgba(11,79,74,.28)}
+.btn.primary:hover{background:var(--forest-2)}
 .btn.ghost{border-color:var(--line);color:var(--muted)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.big{min-height:56px;font-size:19px;padding:0 30px}
 .grow{flex:1;text-align:center;font-size:13px;color:var(--muted);line-height:1.3}
-.fine{font-size:14px;color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.fine{font-size:14.5px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;scroll-margin-bottom:130px}
+.btn,.field,.copt{scroll-margin-bottom:130px}
 .ro{width:100%;min-height:150px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
 .sr-trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+/* tela inicial */
+.card.intro{padding:0;overflow:hidden}
+.hero{position:relative;background:radial-gradient(120% 140% at 100% 0%,#1f8a72 0%,rgba(31,138,114,0) 55%),linear-gradient(160deg,#0b4f4a 0%,#093f3c 100%);color:#fff;padding:30px 22px 46px}
+.hero .kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#bfe6d8;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.hero h1{font-size:34px;line-height:1.1;color:#fff;margin-bottom:14px}
+.hero .lead{font-size:18px;color:#e4f3ee;margin:0 0 18px;max-width:46ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:14.5px;font-weight:600;color:#fff}
+.pill.sun{background:var(--sun);border-color:var(--sun);color:#3d2700}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:30px;display:block}
+.intro-body{padding:6px 22px 24px}
+.intro-body p{margin:0 0 14px}
+.facts{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}
+@media (min-width:640px){.facts{grid-template-columns:repeat(3,1fr)}}
+.fact{padding:13px 14px;border-radius:16px;background:var(--bg);border:1px solid var(--line-soft)}
+.fact b{display:block;font-family:var(--font-display);font-size:20px;color:var(--forest);line-height:1.1;margin-bottom:3px}
+.fact span{font-size:14.5px;color:var(--muted);line-height:1.35;display:block}
+/* envio concluído */
+.done-ico{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);display:grid;place-items:center;margin-bottom:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media (max-width:420px){.step-title{font-size:24px}.card{padding:16px 14px}}
+@media (max-width:420px){.step-title{font-size:27px}.hero h1{font-size:29px}.card{padding:20px 15px}.btn{padding:0 18px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand"><strong>Rede Saúde e Clima Brasil</strong><span id="eta"></span></div>
+    <div class="brand">
+      <span class="logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0b4f4a"/><path d="M9 22c0-7 5-12 14-12 0 8-5 13-12 13-1 0-2-.3-2-1z" fill="#f2b84b"/><path d="M10 23c3-5 6-8 11-10" stroke="#0b4f4a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Rede Saúde e Clima Brasil</span>
+      <span id="eta"></span>
+    </div>
     <div class="bar" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barfill"></i></div>
-    <div class="dots" id="dots" aria-label="Etapas"></div>
+    <div class="stepper" id="dots" aria-label="Etapas"></div>
   </div>
 </header>
 <main class="wrap" id="main" tabindex="-1"><noscript>Este formulário precisa de JavaScript para funcionar.</noscript></main>
@@ -138,15 +181,25 @@ var ENDPOINT = 'https://formspree.io/f/xppranea';
 /* ====================================================================== */
 
 var DEADLINE = new Date('2026-12-14T23:59:00-03:00');
-var VERSION = '2026-12-site-publico';
-var LS_KEY = 'rscb-contribuicoes-site-v1';
+var VERSION = '2026-12-site-publico-v3';
+var LS_KEY = 'rscb-contribuicoes-site-v3';
 
-var RISKS = ['Enchentes, alagamentos e deslizamentos','Secas e estiagens','Ondas de calor e temperaturas extremas','Queimadas e exposição à fumaça','Poluição do ar','Mudanças na qualidade ou disponibilidade da água','Alterações na produção de alimentos e insegurança alimentar e nutricional','Aumento ou mudança na distribuição de doenças transmitidas por vetores','Doenças respiratórias, cardiovasculares ou outros agravos associados ao clima','Impactos sobre a saúde mental','Deslocamentos, migrações, perda de moradia ou de meios de vida','Danos ou interrupções nos serviços de saúde'];
+var RISKS = ['Enchentes, alagamentos e deslizamentos','Secas e estiagens','Ondas de calor e temperaturas extremas','Queimadas e fumaça','Poluição do ar','Problemas na qualidade ou na falta de água','Insegurança alimentar e problemas na produção de alimentos','Doenças transmitidas por vetores (como dengue e malária)','Doenças respiratórias, do coração ou outras ligadas ao clima','Impactos na saúde mental','Deslocamentos, perda de moradia ou de meios de vida','Danos ou interrupções nos serviços de saúde'];
 var NOINFO = 'Não temos informação suficiente para avaliar';
-var EIXOS = ['Mobilização Social','Educação e Saberes','Incidência Política'];
 var LEVELS = ['Alta','Média','Baixa','Não é foco da nossa atuação'];
+
+/* ======================================================================
+   TEXTO EDITÁVEL: explicação dos 12 temas (etapa 4).
+   Confirme ou ajuste, principalmente a frase sobre QUEM definiu os temas.
+   ====================================================================== */
+var TEMAS_TEXTO = [
+  'Por que estes 12 temas? Eles cobrem as frentes pelas quais uma política de saúde e clima precisa passar: como o governo se organiza e financia (governança, financiamento), como o SUS responde (adaptação, vigilância, emergências), quem precisa ser protegido e ouvido (povos e comunidades tradicionais, justiça climática, participação social) e como o conhecimento circula (formação, dados, comunicação, cooperação internacional).',
+  'Quem definiu? Os temas foram propostos pela Secretaria Executiva da Rede Saúde e Clima Brasil como ponto de partida para organizar esta consulta. Não são uma lista fechada: o que você responder orienta o Documento técnico, e no fim desta etapa há um espaço para indicar o que falta.'
+];
+/* ====================================================================== */
+var EIXOS = ['Mobilização Social','Educação e Saberes','Incidência Política'];
 var COMPS = [
- {id:'gov',n:'Governança e coordenação intersetorial',d:'Articulação entre saúde, meio ambiente, assistência, educação e outros setores'},
+ {id:'gov',n:'Governança e coordenação entre setores',d:'Saúde, meio ambiente, assistência, educação e outros trabalhando juntos'},
  {id:'fin',n:'Financiamento',d:'Orçamento, fundos e critérios de alocação para saúde e clima'},
  {id:'sus',n:'Adaptação do SUS e atenção primária',d:'AdaptaSUS, unidades e serviços resilientes, cuidado nos territórios'},
  {id:'vig',n:'Vigilância em saúde ambiental e climática',d:'Monitoramento, alertas e resposta a doenças e agravos ligados ao clima'},
@@ -156,10 +209,9 @@ var COMPS = [
  {id:'for',n:'Formação e educação permanente',d:'Profissionais de saúde, agentes comunitários, multiplicadores'},
  {id:'dad',n:'Dados, evidências e saberes territoriais',d:'Produção, acesso e uso de dados e de conhecimento local'},
  {id:'par',n:'Participação e controle social',d:'Conselhos, conferências, comitês e espaços de escuta'},
- {id:'com',n:'Comunicação pública',d:'Informação acessível e enfrentamento da desinformação'},
- {id:'int',n:'Cooperação internacional',d:'Posicionamento do Brasil nas COPs e redes globais de clima e saúde'}
+ {id:'com',n:'Comunicação pública',d:'Informação acessível e combate à desinformação'},
+ {id:'int',n:'Cooperação internacional',d:'Posição do Brasil nas COPs e redes globais de clima e saúde'}
 ];
-var EXTRA = ['Não, vou seguir para a próxima etapa','Sim, quero indicar mais uma prioridade','Sim, quero indicar mais duas prioridades'];
 
 function h(tag, attrs){
   var e = document.createElement(tag);
@@ -189,11 +241,12 @@ var seen = {};
 var doneSaved = false, doneErr = '';
 var wraps = [];
 var saveTimer = null;
+var focusKey = null;
 
 function persist(){
   clearTimeout(saveTimer);
   saveTimer = setTimeout(function(){
-    try { localStorage.setItem(LS_KEY, JSON.stringify({A:A,cur:cur,seen:seen,t:Date.now()})); setStatus('Rascunho salvo neste navegador'); } catch(e){ setStatus(''); }
+    try { localStorage.setItem(LS_KEY, JSON.stringify({A:A,cur:cur,seen:seen,t:Date.now()})); setStatus('Rascunho salvo'); } catch(e){ setStatus(''); }
   }, 400);
 }
 function setStatus(t){ var s = $('status'); if (s) s.textContent = t; }
@@ -209,87 +262,74 @@ function AR(id,label,o){ return Object.assign({id:id,type:'area',label:label,max
 function R(id,label,opts,o){ return Object.assign({id:id,type:'radio',label:label,opts:opts},o); }
 function C(id,label,opts,o){ return Object.assign({id:id,type:'checks',label:label,opts:opts},o); }
 function HD(id,text,o){ return Object.assign({id:id,type:'heading',text:text},o); }
-function NT(id,html,o){ return Object.assign({id:id,type:'note',paras:html},o); }
+function NT(id,paras,o){ return Object.assign({id:id,type:'note',paras:paras},o); }
+function CU(id,custom,o){ return Object.assign({id:id,type:'custom',custom:custom},o); }
 
-function extraN(){ var x = A.extra; return x === EXTRA[1] ? 1 : x === EXTRA[2] ? 2 : 0; }
-function altaList(){ return COMPS.filter(function(c){ return A['m_'+c.id] === 'Alta'; }); }
-function realRisks(list){ return (list||[]).filter(function(x){ return x !== NOINFO; }); }
+function np(){ return 2; }
 
 function prio(n){
   var req = n === 1, p = 'p'+n+'_';
-  var vis = function(){ return n === 1 || extraN() >= n-1; };
-  return [
-    HD(p+'h','Prioridade '+n+(req?'':' (opcional)'),{show:vis}),
-    T(p+'titulo','Título da prioridade, em uma frase',{req:req,maxlen:140,show:vis}),
-    AR(p+'mudanca','O que é a prioridade e que mudança ela busca produzir?',{req:req,show:vis}),
-    AR(p+'justificativa','Por que ela é prioritária? Quem é mais afetado e que evidências, dados ou experiências sustentam isso?',{req:req,maxlen:1000,show:vis}),
-    C(p+'riscos','Com quais riscos climáticos ou impactos sobre a saúde esta prioridade está relacionada?',RISKS,{hint:'Selecione todos os que se aplicam. O ponto laranja marca o que você indicou para o seu território.',other:'Outros',tail:NOINFO,mark:true,show:vis}),
-    AR(p+'resultado','Como será possível perceber que essa prioridade avançou?',{hint:'Indique o resultado esperado, a mudança observável, uma meta ou um indicador possível.',maxlen:500,rows:3,show:vis}),
-    R(p+'eixo','Eixo da Rede ao qual se relaciona',EIXOS.concat(['Mais de um eixo']),{req:req,show:vis}),
-    C(p+'ambito','Âmbito de ação',['Federal','Estadual','Municipal','Territórios e comunidades','Espaços internacionais (COPs e redes globais)'],{show:vis}),
-    R(p+'horizonte','Horizonte',['Nos primeiros meses do novo governo','Até o fim de 2027','Até 2030','Ação contínua'],{show:vis}),
-    T(p+'territorios','Territórios onde o problema é mais crítico',{maxlen:300,show:vis})
+  var f = [
+    HD(p+'h','Prioridade '+n,{num:n,opt:!req}),
+    T(p+'titulo','Qual é a prioridade? Diga em uma frase.',{req:req,maxlen:140,hint:'Escreva como uma mudança desejada. Exemplo: “Incluir a adaptação climática no planejamento da atenção primária”.'}),
+    AR(p+'mudanca','Que problema ela enfrenta e que mudança você quer ver?',{req:req,hint:'Explique o problema de saúde ligado ao clima e o que o governo poderia fazer de diferente.'})
   ];
+  if (req){
+    f.push(AR(p+'justificativa','Por que isso é prioridade? Quem é mais afetado?',{req:true,maxlen:1000,hint:'Conte com suas palavras: quem sofre, onde, e o que mostra isso (dados, relatos, experiência da organização).'}));
+    f.push(C(p+'ambito','Em que nível de governo a mudança precisa acontecer?',['Federal','Estadual','Municipal','Nos territórios e comunidades','Em espaços internacionais (COPs e redes globais)']));
+    f.push(AR(p+'resultado','Como vamos perceber que essa prioridade avançou?',{hint:'Pode ser uma mudança que dá para observar, uma meta ou um indicador.',maxlen:500,rows:3}));
+  }
+  return f;
 }
 
 var STEPS = [
- {title:'Quem responde', short:'Quem', min:2, intro:'Estas respostas mostram a diversidade de organizações, territórios e populações da Rede. Só os campos com o selo “obrigatório” precisam ser preenchidos.', fields:[
-   T('org','Nome da organização, rede ou coletivo',{req:true,ac:'organization'}),
-   R('tipo','Tipo de organização',['Organização da sociedade civil','Movimento social ou coletivo de base','Povos e comunidades tradicionais, indígenas ou quilombolas','Universidade ou instituto de pesquisa','Associação profissional ou científica','Instituição pública'],{req:true,other:'Outro'}),
-   T('resp','Nome da pessoa responsável pelo preenchimento',{req:true,ac:'name'}),
-   R('funcao','Qual é a função ou vínculo da pessoa que está respondendo?',['Coordenação ou direção','Representação institucional','Área técnica ou pesquisa','Comunicação ou mobilização','Integrante de movimento, coletivo ou organização de base'],{other:'Outro',tail:'Prefiro não informar'}),
-   T('email','E-mail para eventual contato (opcional)',{type:'email',ac:'email',ph:'nome@organizacao.org',hint:'Só preencha se aceitar ser contatada(o). Pode deixar em branco.'}),
-   T('tel','Telefone/WhatsApp para eventual contato (opcional)',{type:'tel',ac:'tel',im:'tel'}),
-   R('contato','A organização aceita ser contatada para uma entrevista, reunião ou validação das informações?',['Sim','Não','Talvez, dependendo do tema e da disponibilidade'],{req:true}),
-   NT('lgpd',['Os dados de contato serão usados somente para esclarecimentos, validação das informações e eventual convite para entrevista ou reunião. Este formulário não exige login nem coleta e-mail automaticamente: e-mail e telefone são opcionais e só são registrados se você informar.'])
+ {title:'Quem está respondendo', min:1, intro:'Só precisamos saber quem é a organização ou a pessoa que responde, e um e-mail para contato. Os campos com o selo “obrigatório” são os únicos que precisam ser preenchidos.', fields:[
+   T('org','Nome da organização, rede, coletivo, movimento ou pessoa física',{req:true,ac:'organization'}),
+   R('tipo','Qual é o seu tipo de organização ou atuação?',['Organização da sociedade civil','Movimento social ou coletivo de base','Povos e comunidades tradicionais, indígenas ou quilombolas','Universidade ou instituto de pesquisa','Associação profissional ou científica','Instituição pública','Pessoa física (profissional da saúde, pesquisador(a) independente ou outra atuação individual)'],{req:true,other:'Outro'}),
+   T('email','E-mail para contato',{req:true,type:'email',ac:'email',ph:'nome@organizacao.org',hint:'Usaremos somente para esclarecimentos, validação das informações e eventual convite para entrevista ou reunião.'}),
+   NT('lgpd',['Este formulário não exige login nem criação de conta. O e-mail informado acima é o único dado de contato registrado e será usado apenas para os fins descritos.'])
  ]},
- {title:'Território e riscos climáticos', short:'Território', min:3, intro:'Aqui entendemos onde sua organização atua e quais riscos do clima já aparecem na saúde das pessoas.', fields:[
-   C('regioes','Regiões de atuação',['Norte','Nordeste','Centro-Oeste','Sudeste','Sul','Atuação nacional'],{req:true,hint:'“Atuação nacional” pode ser marcada junto com uma ou mais regiões.'}),
-   AR('estados','Estados e municípios/territórios onde atuam',{hint:'Resposta livre. Escreva como preferir.',maxlen:500,rows:3}),
-   C('contexto','Contexto territorial',['Amazônia','Cerrado','Caatinga/Semiárido','Mata Atlântica','Pantanal','Pampa','Zona costeira e marinha','Contexto urbano e periferias'],{other:'Outro'}),
-   C('pops','Populações com as quais a organização atua',['Povos indígenas','Quilombolas','Ribeirinhos, extrativistas e populações da floresta','Agricultores familiares','Populações urbanas periféricas','Mulheres','Juventudes','Pessoas idosas','Crianças','Pessoas com deficiência','Profissionais de saúde'],{other:'Outro'}),
-   C('eixos','Eixos da Rede em que a organização mais atua',EIXOS,{req:true}),
-   C('riscos','Quais riscos ou eventos relacionados à mudança do clima são mais relevantes nos territórios em que sua organização atua?',RISKS,{hint:'Marque todos os que se aplicam.',other:'Outros',tail:NOINFO}),
-   AR('afetados','Quais grupos, serviços ou políticas públicas são mais afetados por esses riscos no território?',{hint:'Se possível, indique o grupo afetado, o problema observado e o território.',maxlen:800,show:function(){ return realRisks(A.riscos).length > 0 || filled(A.riscos__o); }})
+ {title:'Seu território', min:1, intro:'Aqui entendemos onde sua organização atua e quais riscos do clima já aparecem na saúde das pessoas.', fields:[
+   C('regioes','Em quais regiões você atua?',['Norte','Nordeste','Centro-Oeste','Sudeste','Sul','Atuação nacional'],{req:true,hint:'“Atuação nacional” pode ser marcada junto com uma ou mais regiões.'}),
+   C('pops','Populações ou grupos com os quais atua?',['Povos indígenas','Comunidades quilombolas e povos tradicionais','Populações ribeirinhas, extrativistas ou da floresta','Populações urbanas periféricas','Agricultores familiares','Mulheres','Crianças, adolescentes e juventudes','Pessoas idosas','Pessoas com deficiência','Profissionais de saúde'],{other:'Outro'}),
+   NT('risco_info',[
+     'O que é risco do clima para a saúde? São eventos extremos (como enchentes e ondas de calor) ou mudanças que vão se acumulando (como secas longas e poluição do ar) que prejudicam a saúde das pessoas.',
+     'O efeito pode ser direto, como doenças, lesões e mortes, ou indireto, como perda de moradia, falta de água e de comida, ou serviços de saúde que deixam de funcionar.'
+   ]),
+   C('riscos','Quais desses riscos do clima já afetam a saúde das pessoas nos territórios onde você atua?',RISKS,{hint:'Marque todos que você observa.',other:'Outros',tail:NOINFO})
  ]},
- {title:'Prioridade 1', short:'Prioridade 1', min:3, intro:'Indique uma prioridade principal e, se desejar, até duas prioridades adicionais. Para facilitar o preenchimento, a Prioridade 1 é obrigatória; as Prioridades 2 e 3 são opcionais.', fields: prio(1)},
- {title:'Prioridades adicionais', short:'Mais prioridades', min:1, optional:true, intro:'Esta etapa é opcional. Se preferir, siga em frente sem preencher nada aqui.', fields:[
-   R('extra','Quer indicar outras prioridades?',EXTRA,{})
- ].concat(prio(2),prio(3))},
- {title:'Componentes estratégicos e propostas', short:'Componentes', min:3, intro:'Classifique cada componente. Depois escolha os três que mais merecem atenção imediata e deixe uma proposta concreta para cada um. Não é preciso propor algo para todos os componentes.', fields:[
-   {id:'matriz',type:'custom',label:'Qual a prioridade de cada componente para fortalecer a agenda de Saúde e Clima?',hint:'Uma resposta por linha.',custom:'matrix'},
-   {id:'top3',type:'custom',label:'Entre os componentes classificados como “Alta”, selecione os três que deveriam receber atenção imediata do DGIP/SE/MS nos próximos dois anos.',hint:'Escolha até três. A ordem em que você marca é a ordem de prioridade; use as setas para reorganizar.',custom:'top3',show:function(){ return true; }},
-   {id:'props',type:'custom',label:'Para cada um dos três componentes prioritários, indique uma proposta concreta.',hint:'Informe: o que deve ser feito, quem deve liderar, em que prazo, quais recursos ou apoios são necessários, como a sociedade civil participará e o que poderá mudar na vida das pessoas.',custom:'props',show:function(){ return (A.top3||[]).length > 0; }},
-   C('apoio','Que apoio, recurso ou condição seria mais importante para viabilizar essa proposta?',['Recursos orçamentários ou financiamento','Apoio técnico','Formação ou capacitação','Dados e informações','Articulação entre órgãos e entes federados','Participação social e controle social','Comunicação pública'],{other:'Outro',show:function(){ return (A.top3||[]).length > 0; }}),
-   AR('novocomp','Há algum componente que não está na lista e deveria estar?',{maxlen:500,rows:3})
+ {title:'Suas prioridades', min:4, intro:'Uma prioridade é o problema ou a mudança que, na visão da sua organização, o governo e o DGIP/SE/MS deveriam enfrentar primeiro para proteger a saúde das pessoas diante da crise climática. A Prioridade 1 é obrigatória; a Prioridade 2 é opcional.', fields:[
+   NT('p_ajuda',[
+     'O que indicar: o problema de saúde ligado ao clima que mais pesa onde você atua e a mudança em política pública que ajudaria a resolvê-lo.',
+     'Exemplo ilustrativo, só para orientar (não é resposta modelo): “Incluir a adaptação climática no planejamento da atenção primária dos municípios do semiárido, com participação das comunidades.”'
+   ])
+ ].concat(prio(1), prio(2))},
+ {title:'Temas estratégicos da agenda', min:3, intro:'Estes são 12 temas que organizam a agenda de Saúde e Clima. Primeiro dê uma nota a cada um; depois escolha os três mais urgentes entre os que você marcou como “Alta”.', fields:[
+   NT('temas_info', TEMAS_TEXTO),
+   CU('matriz','matrix',{label:'Qual a prioridade de cada tema para fortalecer a agenda de Saúde e Clima?',hint:'Alta: precisa de ação imediata do governo. Média: importante, mas não é o mais urgente. Baixa: pode esperar. Não é foco: não faz parte da atuação da sua organização.'}),
+   CU('top3','top3',{req:true,label:'Entre os temas que você classificou como “Alta”, quais três deveriam receber atenção imediata do DGIP/SE/MS nos próximos dois anos?',hint:'A ordem em que você tocar é a ordem de prioridade: o 1º é o mais urgente. Só aparecem os temas que você marcou como Alta.',check:function(){
+     var al = altaList().length;
+     if (al === 0) return 'Classifique ao menos um tema como “Alta” na tabela acima para poder escolher.';
+     var need = Math.min(3, al);
+     if ((A.top3||[]).length < need) return 'Escolha ' + need + (need === 1 ? ' tema' : ' temas') + ' para continuar.';
+     return null;
+   }}),
+   CU('props','props',{label:'Qual é a sua proposta para cada tema escolhido?',hint:'Diga por que o tema é urgente, o que deve ser feito, quem deveria liderar e em que prazo. Se não tiver proposta pronta, pode deixar em branco.',show:function(){ return (A.top3||[]).length > 0; }}),
+   AR('novocomp','Falta algum tema importante na lista?',{maxlen:500,rows:3,hint:'Opcional. Diga qual e por que ele deveria estar aqui.'})
  ]},
- {title:'O que esperar do DGIP/SE/MS', short:'DGIP', min:3, intro:'Estas respostas orientam as recomendações ao Departamento de Gestão Interfederativa e Participativa, com foco na gestão entre os entes federados e na participação social.', fields:[
-   C('funcoes','Em quais funções o DGIP/SE/MS deveria concentrar sua atuação para fortalecer a agenda de Saúde e Clima?',['Articular União, estados e municípios','Apoiar a inclusão da agenda nos instrumentos de planejamento do SUS','Fortalecer a participação e o controle social','Apoiar a construção de planos estaduais e municipais','Promover articulação entre saúde, meio ambiente, assistência social, agricultura, defesa civil e outros setores','Apoiar vigilância, dados, alertas e resposta','Apoiar formação e educação permanente','Mobilizar financiamento e orçamento','Fortalecer comunicação pública e acesso à informação','Sistematizar e divulgar experiências dos territórios'],{hint:'Selecione até cinco opções.',max:5,other:'Outro'}),
-   AR('interfed','Como o DGIP pode fortalecer a agenda de Saúde e Clima na gestão interfederativa (União, estados e municípios)?',{maxlen:800}),
-   C('espacos','Em quais espaços de participação social a agenda de Saúde e Clima deveria ser incorporada?',['Conselhos de saúde','Conferências de saúde','Comitês e grupos de trabalho do MS','Fóruns e instâncias interfederativas','Espaços de povos e comunidades tradicionais'],{other:'Outro'}),
-   AR('partreal','Como garantir que territórios e populações afetadas participem de forma real, e não apenas simbólica, da formulação e do acompanhamento das políticas?',{maxlen:800}),
-   {id:'acoes',type:'custom',label:'Indique até três ações concretas que o DGIP/SE/MS poderia assumir em 2027.',hint:'Para cada ação, informe, se possível: objetivo, responsável ou parceiro principal, prazo inicial e resultado esperado.',custom:'acoes'}
+ {title:'O papel do DGIP e a transição de governo', min:2, intro:'O DGIP/SE/MS é o departamento do Ministério da Saúde que cuida da gestão entre União, estados e municípios e da participação social. Queremos saber o que a sociedade civil espera dele e o que precisa ser protegido na transição de governo.', fields:[
+   C('funcoes','O DGIP já atua em muitas frentes. Em quais delas ele deveria concentrar mais esforços nos próximos dois anos?',['Articular União, estados e municípios','Incluir a agenda nos planos e instrumentos de planejamento do SUS (federal, estaduais e municipais)','Fortalecer a participação e o controle social','Articular saúde, meio ambiente, assistência social, agricultura, defesa civil e outros setores','Apoiar vigilância, dados, alertas e resposta','Apoiar formação e educação permanente','Mobilizar financiamento e orçamento','Fortalecer a comunicação pública e o acesso à informação','Reunir e divulgar experiências dos territórios'],{hint:'Todas são importantes. Escolha até três em que mais esforço faria diferença.',max:3,other:'Outro'}),
+   CU('acoes','acao',{label:'Que ação concreta o DGIP poderia assumir em 2027 nessas frentes?',hint:'Diga o que fazer, com quem e que resultado esperar.',show:function(){ return filled(A.funcoes); }}),
+   C('contin','Todas essas políticas e programas precisam continuar. Quais precisam de mais esforço do governo para se fortalecer em 2027?',['Plano de Ação em Saúde de Belém','AdaptaSUS','Mais Saúde Amazônia'],{hint:'Marque os que estão mais frágeis ou mais em risco.',other:'Outro'}),
+   C('retrocessos','Quais retrocessos você mais teme na transição de governo?',['Perda de equipes técnicas e da memória institucional','Interrupção de programas e planos em andamento','Corte ou falta de financiamento para saúde e clima','Fim ou enfraquecimento dos espaços de participação social','Perda de dados, de sistemas de vigilância e de alertas','Saúde e clima deixarem de ser prioridade na agenda do governo','Menos atenção a povos e comunidades tradicionais e aos territórios mais vulneráveis','Falta de coordenação entre União, estados e municípios'],{hint:'Escolha até três.',max:3,other:'Outro'}),
+   AR('ausentes','Quem precisa estar na mesa e ainda não está?',{hint:'Grupos, territórios, órgãos públicos ou setores que ficam de fora das decisões.',maxlen:600,rows:3})
  ]},
- {title:'Transição de governo', short:'Transição', min:3, intro:'Aqui identificamos o que deve ser preservado e o que pode se perder na transição, e quem precisa ser ouvido.', fields:[
-   C('contin','Quais políticas, programas e compromissos precisam ter continuidade?',['Plano de Ação em Saúde de Belém','AdaptaSUS','Mais Saúde Amazônia'],{other:'Outro'}),
-   AR('contin_pq','Por que eles devem continuar e o que precisaria mudar ou ser aprimorado?',{maxlen:800,show:function(){ return filled(A.contin); }}),
-   AR('preservar','Que capacidades, espaços de participação, equipes, dados, instrumentos ou processos precisam ser preservados para evitar retrocessos durante a transição?',{maxlen:800}),
-   AR('riscos_trans','Quais são os principais riscos de descontinuidade ou retrocesso na transição de governo?',{maxlen:800}),
-   AR('risco_grave','Qual seria o risco mais grave de descontinuidade para a saúde da população no seu território?',{hint:'Limite recomendado: 1.000 caracteres.',maxlen:1000}),
-   AR('ausentes','Quem precisa estar na mesa e ainda não está?',{hint:'Indique grupos, territórios, órgãos públicos ou setores ausentes.',maxlen:600,rows:3}),
-   AR('interloc','Quais interlocuções a Rede deveria priorizar nos próximos meses?',{maxlen:600,rows:3})
- ]},
- {title:'Experiências, evidências e disponibilidade', short:'Experiências', min:2, intro:'Esta etapa recolhe práticas dos territórios e materiais que podem embasar o documento. Tudo aqui é opcional.', fields:[
-   AR('exper','Que experiência ou prática do seu território poderia inspirar uma política pública de Saúde e Clima?',{hint:'Conte o que é feito, com quem, onde e que resultados já apareceram.',maxlen:1000}),
-   AR('links','Links de estudos, relatórios, vídeos ou outros materiais de apoio',{hint:'Informe um link por linha. Podem ser incluídos estudos, relatórios, notas técnicas, vídeos, protocolos, planos, reportagens ou outros materiais que ajudem a comprovar a prioridade ou a proposta apresentada.',maxlen:1000,rows:4,ph:'https://'}),
-   C('dispoe','Sua organização dispõe de dados, documentos, relatos ou pessoas que poderiam contribuir para uma etapa posterior de aprofundamento ou validação?',['Sim, podemos compartilhar materiais','Sim, podemos participar de entrevista ou reunião','Sim, podemos indicar outras pessoas ou organizações','Não temos disponibilidade neste momento'],{other:'Outro',tail:null,exclusive:'Não temos disponibilidade neste momento'}),
-   C('seguir','Como a sua organização pode seguir contribuindo?',['Participar da reunião de validação do documento','Revisar a minuta','Apresentar uma experiência do território','Ajudar a mobilizar outras organizações e comunidades'],{other:'Outro',show:function(){ return (A.dispoe||[]).indexOf('Não temos disponibilidade neste momento') < 0; }})
- ]},
- {title:'Encerramento e consentimento', short:'Envio', min:1, intro:'Última etapa. Confira o resumo e envie.', fields:[
-   AR('comentarios','Comentários finais ou temas que o formulário não contemplou',{maxlen:800,rows:3}),
-   R('ident','Como sua organização pode ser identificada no Documento técnico?',['Pode ser citada nominalmente, com o nome da organização','Pode ser citada apenas de forma agregada, sem identificação individual','Prefere que a contribuição não seja identificada'],{hint:'Se você não responder, a contribuição será tratada de forma agregada.'}),
-   {id:'ciente',type:'single',req:true,label:'Estou ciente de que as respostas serão sistematizadas pela Secretaria Executiva da Rede Saúde e Clima Brasil e reunidas no Documento técnico para subsidiar as ações do DGIP/SE/MS.',hint:'A participação é voluntária. A organização poderá solicitar esclarecimentos sobre o uso de sua contribuição e poderá indicar, antes da publicação, se prefere que sua identificação seja retirada ou apresentada de forma agregada.',check:'Estou ciente e de acordo'},
-   {id:'revisao',type:'custom',label:'Resumo da sua resposta',custom:'review'}
+ {title:'Como contar com você e envio', min:1, intro:'Última etapa. Diga como podemos contar com você, acrescente o que quiser, confira o resumo e envie.', fields:[
+   C('colab','Como podemos contar com a sua organização depois?',['Compartilhar materiais, dados ou relatos','Participar de entrevista ou reunião','Revisar a minuta do documento','Indicar outras pessoas ou organizações','Apresentar uma experiência do território','Ajudar a mobilizar outras organizações e comunidades','Não temos disponibilidade neste momento'],{other:'Outro',exclusive:'Não temos disponibilidade neste momento',hint:'Marque quantas quiser.'}),
+   AR('comentarios','Quer acrescentar mais alguma informação?',{maxlen:1500,rows:5,hint:'Espaço aberto. Pode incluir contexto, relatos, links de estudos ou materiais, ou o que achar importante.'}),
+   R('ident','Como sua organização pode aparecer no Documento técnico?',['Pode ser citada pelo nome','Pode ser citada só de forma agregada, sem identificação','Prefere que a contribuição não seja identificada'],{hint:'Se você não responder, a contribuição será tratada de forma agregada.'}),
+   {id:'ciente',type:'single',req:true,label:'Estou ciente de que as respostas serão sistematizadas pela Secretaria Executiva da Rede Saúde e Clima Brasil e reunidas no Documento técnico para subsidiar as ações do DGIP/SE/MS.',hint:'A participação é voluntária. A organização poderá pedir esclarecimentos sobre o uso de sua contribuição e indicar, antes da publicação, se prefere que sua identificação seja retirada ou apresentada de forma agregada.',check:'Estou ciente e de acordo'},
+   CU('revisao','review',{label:'Resumo da sua resposta'})
  ]}
 ];
 
@@ -310,6 +350,7 @@ function valText(f){
   if (f.type === 'single') return v ? f.check : '';
   return v ? String(v).trim() : '';
 }
+function altaList(){ return COMPS.filter(function(c){ return A['m_'+c.id] === 'Alta'; }); }
 function compName(id){ var c = COMPS.filter(function(x){ return x.id === id; })[0]; return c ? c.n : id; }
 function pairs(){
   var out = [];
@@ -317,12 +358,13 @@ function pairs(){
     var block = [];
     s.fields.forEach(function(f){
       if (!visible(f)) return;
-      if (f.type === 'heading' || f.type === 'note') return;
+      if (f.type === 'heading') { if (f.num && (f.num === 1 || filled(A['p'+f.num+'_titulo']))) block.push(['—', 'Prioridade ' + f.num]); return; }
+      if (f.type === 'note') return;
       if (f.type === 'custom'){
-        if (f.custom === 'matrix') COMPS.forEach(function(c){ if (A['m_'+c.id]) block.push(['Componente: '+c.n, A['m_'+c.id]]); });
-        if (f.custom === 'top3') (A.top3||[]).forEach(function(id,i){ block.push([(i+1)+'º componente para atenção imediata', compName(id)]); });
+        if (f.custom === 'matrix') COMPS.forEach(function(c){ if (A['m_'+c.id]) block.push(['Tema: '+c.n, A['m_'+c.id]]); });
+        if (f.custom === 'top3') (A.top3||[]).forEach(function(id,i){ block.push([(i+1)+'º tema para atenção imediata', compName(id)]); });
         if (f.custom === 'props') (A.top3||[]).forEach(function(id){ if (filled(A['prop_'+id])) block.push(['Proposta: '+compName(id), A['prop_'+id].trim()]); });
-        if (f.custom === 'acoes') [1,2,3].forEach(function(i){ if (filled(A['acao'+i])) block.push(['Ação '+i+' para o DGIP em 2027', A['acao'+i].trim()]); });
+        if (f.custom === 'acao' && filled(A.acao1)) block.push(['Ação concreta para o DGIP em 2027', A.acao1.trim()]);
         return;
       }
       var t = valText(f);
@@ -337,7 +379,10 @@ function toText(){
   var lines = ['CONTRIBUIÇÕES DA SOCIEDADE CIVIL – AGENDA DE SAÚDE E CLIMA','Rede Saúde e Clima Brasil · enviado em ' + new Date().toLocaleString('pt-BR'),''];
   pairs().forEach(function(b){
     lines.push('== ' + b.title.toUpperCase() + ' ==');
-    b.items.forEach(function(p){ lines.push('• ' + p[0]); lines.push('  ' + String(p[1]).split(NLC).join(NLC+'  ')); });
+    b.items.forEach(function(p){
+      if (p[0] === '—') { lines.push('■ ' + p[1]); return; }
+      lines.push('• ' + p[0]); lines.push('  ' + String(p[1]).split(NLC).join(NLC+'  '));
+    });
     lines.push('');
   });
   return lines.join(NLC);
@@ -350,10 +395,11 @@ function record(){
     var t = valText(f);
     if (t) r[f.id] = t;
   });
-  COMPS.forEach(function(c){ if (A['m_'+c.id]) r['componente_'+c.id] = A['m_'+c.id]; });
-  if ((A.top3||[]).length) r.componentes_prioritarios = A.top3.map(function(id,i){ return (i+1)+'. '+compName(id); }).join(' | ');
+  r.n_prioridades = String([1,2].filter(function(k){ return filled(A['p'+k+'_titulo']); }).length);
+  COMPS.forEach(function(c){ if (A['m_'+c.id]) r['tema_'+c.id] = A['m_'+c.id]; });
+  if ((A.top3||[]).length) r.temas_prioritarios = A.top3.map(function(id,i){ return (i+1)+'. '+compName(id); }).join(' | ');
   (A.top3||[]).forEach(function(id){ if (filled(A['prop_'+id])) r['proposta_'+id] = A['prop_'+id].trim(); });
-  [1,2,3].forEach(function(i){ if (filled(A['acao'+i])) r['acao_2027_'+i] = A['acao'+i].trim(); });
+  if (filled(A.acao1)) r.acao_2027 = A.acao1.trim();
   return r;
 }
 
@@ -361,8 +407,9 @@ function missing(){
   var out = [];
   allFields().forEach(function(x){
     var f = x.f; if (!visible(f)) return;
+    if (f.type === 'custom'){ if (f.check){ var cm = f.check(); if (cm) out.push({f:f,step:x.step,msg:cm}); } return; }
     var v = A[f.id], bad = false, msg = 'Preencha este campo para continuar.';
-    if (f.type === 'email' && filled(v) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim())) { bad = true; msg = 'Digite um e-mail válido, por exemplo nome@organizacao.org, ou deixe o campo em branco.'; }
+    if (f.type === 'email' && filled(v) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim())) { bad = true; msg = 'Digite um e-mail válido, por exemplo nome@organizacao.org.'; }
     else if (f.req){
       if (f.type === 'single') { bad = !v; msg = 'Marque a ciência para enviar.'; }
       else if (f.type === 'checks') { bad = !(Array.isArray(v) && v.length); msg = 'Marque ao menos uma opção.'; }
@@ -414,7 +461,7 @@ function buildChoice(f, multi){
     if (otherIn) otherIn.hidden = !isOn('__outro');
     if (multi && f.max){
       var n = (A[f.id]||[]).length;
-      counter.textContent = n + ' de ' + f.max + ' selecionadas';
+      counter.textContent = n + ' de ' + f.max + ' escolhidas';
       inputs.forEach(function(it){ it.input.disabled = !it.input.checked && n >= f.max; });
     }
   }
@@ -474,14 +521,22 @@ function clearErr(f){ var w = document.querySelector('[data-fid="'+f.id+'"]'); i
 var customs = {};
 function buildCustom(f){
   var body = h('div',{class:'cbody'});
-  var parts = [labelEl(f,null)];
+  var parts = [];
+  if (f.label) parts.push(labelEl(f,null));
   if (f.hint) parts.push(h('span',{class:'hint',text:f.hint}));
   parts.push(body);
+  if (f.check) parts.push(errEl(f));
   var obj = customs[f.custom](f, body);
   customs.__list.push(obj);
   return parts;
 }
 customs.__list = [];
+function restoreFocus(root){
+  if (!focusKey) return;
+  var el = root.querySelector('[data-key="'+focusKey+'"]');
+  if (el && !el.disabled) el.focus({preventScroll:true});
+  focusKey = null;
+}
 
 customs.matrix = function(f, body){
   var prog = h('div',{class:'mprog',role:'status'});
@@ -499,7 +554,7 @@ customs.matrix = function(f, body){
   });
   return {update:function(){
     var n = COMPS.filter(function(c){ return A['m_'+c.id]; }).length;
-    prog.textContent = n + ' de ' + COMPS.length + ' componentes classificados';
+    prog.textContent = n + ' de ' + COMPS.length + ' temas classificados';
   }};
 };
 
@@ -515,34 +570,40 @@ customs.top3 = function(f, body){
     body.textContent = '';
     var altas = altaList(), t = A.top3 || [];
     if (!altas.length){
-      body.append(h('div',{class:'note warn'},'Para escolher, classifique ao menos um componente como “Alta” na matriz acima. Se preferir, pule esta pergunta.'));
+      body.append(h('div',{class:'note warn'},h('p',{text:'Para escolher, classifique ao menos um tema como “Alta” na tabela acima.'})));
       return;
     }
-    body.append(h('div',{class:'limit',role:'status'}, t.length + ' de 3 selecionados'));
-    var pick = h('div',{class:'pick'});
+    var need = Math.min(3, altas.length);
+    body.append(h('div',{class:'limit',role:'status'}, t.length + ' de ' + need + ' escolhidos'));
+    var grid = h('div',{class:'cards'});
     altas.forEach(function(c){
-      var on = t.indexOf(c.id) >= 0;
-      pick.append(h('button',{type:'button',class:'chip','aria-pressed':on?'true':'false',disabled:(!on && t.length >= 3)?true:null,onclick:function(){
+      var i = t.indexOf(c.id), on = i >= 0;
+      grid.append(h('button',{type:'button',class:'copt','data-key':'c_'+c.id,'aria-pressed':on?'true':'false',disabled:(!on && t.length >= 3)?true:null,onclick:function(){
         var arr = (A.top3||[]).slice();
-        var i = arr.indexOf(c.id);
-        if (i >= 0) arr.splice(i,1); else if (arr.length < 3) arr.push(c.id);
-        A.top3 = arr; persist(); changed();
-      }}, c.n));
+        var k = arr.indexOf(c.id);
+        if (k >= 0) arr.splice(k,1); else if (arr.length < 3) arr.push(c.id);
+        A.top3 = arr; focusKey = 'c_'+c.id; persist(); clearErr(f); changed();
+      }},
+        on ? h('span',{class:'badge','aria-label':'Prioridade '+(i+1),text:String(i+1)}) : null,
+        h('span',{class:'cname',text:c.n}),
+        h('span',{class:'cdesc',text:c.d})
+      ));
     });
-    body.append(pick);
-    if (t.length){
+    body.append(grid);
+    if (t.length > 1){
       var ol = h('ol',{class:'rank','aria-label':'Ordem de prioridade'});
       t.forEach(function(id,i){
-        function mv(d){ var arr = A.top3.slice(); var x = arr.splice(i,1)[0]; arr.splice(i+d,0,x); A.top3 = arr; persist(); changed(); }
+        function mv(d){ var arr = A.top3.slice(); var x = arr.splice(i,1)[0]; arr.splice(i+d,0,x); A.top3 = arr; focusKey = (d<0?'up_':'dn_')+id; persist(); changed(); }
         ol.append(h('li',null,
           h('span',{class:'n',text:String(i+1)}),
           h('span',{class:'t',text:compName(id)}),
-          h('button',{type:'button',class:'mini','aria-label':'Subir '+compName(id),disabled:i===0?true:null,onclick:function(){ mv(-1); }},'▲'),
-          h('button',{type:'button',class:'mini','aria-label':'Descer '+compName(id),disabled:i===t.length-1?true:null,onclick:function(){ mv(1); }},'▼')
+          h('button',{type:'button',class:'mini','data-key':'up_'+id,'aria-label':'Subir '+compName(id),disabled:i===0?true:null,onclick:function(){ mv(-1); }},'▲'),
+          h('button',{type:'button',class:'mini','data-key':'dn_'+id,'aria-label':'Descer '+compName(id),disabled:i===t.length-1?true:null,onclick:function(){ mv(1); }},'▼')
         ));
       });
-      body.append(ol);
+      body.append(h('span',{class:'hint',text:'Use as setas para mudar a ordem, se quiser.'}), ol);
     }
+    restoreFocus(body);
   }
   return {update:function(force){ var s = pruneAndSig(); if (s !== sig || force){ sig = s; render(); } }};
 };
@@ -553,7 +614,7 @@ customs.props = function(f, body){
     body.textContent = '';
     (A.top3||[]).forEach(function(id,i){
       var tid = 'prop_'+id;
-      var ta = h('textarea',{id:'i_'+tid,rows:5,maxlength:1000,'aria-label':'Proposta para '+compName(id),placeholder:'O que fazer, quem lidera, prazo, apoios necessários, participação da sociedade civil, o que muda na vida das pessoas'});
+      var ta = h('textarea',{id:'i_'+tid,rows:4,maxlength:1000,'aria-label':'Proposta para '+compName(id),placeholder:'Por que é urgente, o que fazer, quem lidera, em que prazo'});
       ta.value = A[tid] || '';
       ta.addEventListener('input', function(){ A[tid] = ta.value; persist(); });
       body.append(h('div',{class:'prop'}, h('div',{class:'tt',text:(i+1)+'º · '+compName(id)}), ta, counterFor(ta,1000)));
@@ -562,20 +623,21 @@ customs.props = function(f, body){
   return {update:function(force){ var s = (A.top3||[]).join(','); if (s !== sig || force){ sig = s; render(); } }};
 };
 
-customs.acoes = function(f, body){
-  var wrapsA = [];
-  [1,2,3].forEach(function(i){
-    var key = 'acao'+i;
-    var ta = h('textarea',{id:'i_'+key,rows:3,maxlength:500,'aria-label':'Ação '+i,placeholder:'Ação '+i+': objetivo, responsável ou parceiro principal, prazo inicial, resultado esperado'});
-    ta.value = A[key] || '';
-    ta.addEventListener('input', function(){ A[key] = ta.value; persist(); changed(); });
-    var w = h('div',{class:'prop'}, h('div',{class:'tt',text:'Ação '+i}), ta, counterFor(ta,500));
-    wrapsA.push(w); body.append(w);
-  });
-  return {update:function(){
-    wrapsA[1].hidden = !(filled(A.acao1) || filled(A.acao2) || filled(A.acao3));
-    wrapsA[2].hidden = !(filled(A.acao2) || filled(A.acao3));
-  }};
+customs.acao = function(f, body){
+  var sig = null;
+  function render(){
+    body.textContent = '';
+    var sel = (A.funcoes||[]).map(function(x){ return x === '__outro' ? ('Outro: ' + (A.funcoes__o||'')) : x; });
+    if (sel.length){
+      var ul = h('ul',{class:'flist'}); sel.forEach(function(x){ ul.append(h('li',{text:x})); });
+      body.append(h('div',{class:'note'}, h('p',null,h('strong',null,'Frentes que você marcou:')), ul));
+    }
+    var ta = h('textarea',{id:'i_acao1',rows:4,maxlength:600,'aria-label':'Ação concreta para o DGIP em 2027',placeholder:'O que fazer, com quem e que resultado esperar'});
+    ta.value = A.acao1 || '';
+    ta.addEventListener('input', function(){ A.acao1 = ta.value; persist(); });
+    body.append(h('div',{class:'prop'}, ta, counterFor(ta,600)));
+  }
+  return {update:function(force){ var s = JSON.stringify(A.funcoes||[]); if (s !== sig || force){ sig = s; render(); } }};
 };
 
 customs.review = function(f, body){
@@ -583,24 +645,25 @@ customs.review = function(f, body){
     body.textContent = '';
     var miss = missing();
     var box = h('div',{class:'review'});
-    if (!miss.length) box.append(h('div',{class:'rline okk'},'Todos os campos obrigatórios estão preenchidos.'));
+    if (!miss.length) box.append(h('div',{class:'rline okk'},'Tudo certo: os campos obrigatórios estão preenchidos.'));
     else miss.forEach(function(m){
       box.append(h('div',{class:'rline miss'}, h('span',{text:'Falta: '+(m.f.label||m.f.id)}), h('button',{type:'button',class:'link',onclick:function(){ gotoField(m); }},'Ir')));
     });
-    var np = [1,2,3].filter(function(n){ return filled(A['p'+n+'_titulo']) && (n === 1 || extraN() >= n-1); }).length;
-    var nc = COMPS.filter(function(c){ return A['m_'+c.id]; }).length;
-    box.append(h('div',{class:'rline'},h('span',{text:'Prioridades indicadas'}),h('strong',{text:String(np)})));
-    box.append(h('div',{class:'rline'},h('span',{text:'Componentes classificados'}),h('strong',{text:nc+' de '+COMPS.length})));
-    box.append(h('div',{class:'rline'},h('span',{text:'Propostas por componente'}),h('strong',{text:String((A.top3||[]).filter(function(id){ return filled(A['prop_'+id]); }).length)})));
+    var n = [1,2].filter(function(k){ return filled(A['p'+k+'_titulo']); }).length;
+    box.append(h('div',{class:'rline'},h('span',{text:'Prioridades indicadas'}),h('strong',{text:String(n)})));
+    box.append(h('div',{class:'rline'},h('span',{text:'Temas escolhidos para atenção imediata'}),h('strong',{text:String((A.top3||[]).length)})));
+    box.append(h('div',{class:'rline'},h('span',{text:'Propostas escritas'}),h('strong',{text:String((A.top3||[]).filter(function(id){ return filled(A['prop_'+id]); }).length)})));
     body.append(box);
   }
   var last = '';
-  return {update:function(){ var s = JSON.stringify([missing().map(function(m){return m.f.id;}),A.p1_titulo,A.p2_titulo,A.p3_titulo,A.extra,A.top3]) + COMPS.map(function(c){return A['m_'+c.id]||'';}).join(); if (s !== last){ last = s; render(); } }};
+  return {update:function(){ var s = JSON.stringify([missing().map(function(m){return m.f.id;}),A.p1_titulo,A.p2_titulo,A.top3]); if (s !== last){ last = s; render(); } }};
 };
 
 function buildField(f){
   var w = h('div',{class:'field','data-fid':f.id});
-  if (f.type === 'heading') { w.append(h('h3',{class:'group-title',text:f.text})); }
+  if (f.type === 'heading') {
+    w.append(h('div',{class:'prio-h'}, f.num ? h('span',{class:'num',text:String(f.num)}) : null, h('h3',{text:f.text}), f.opt ? h('span',{class:'tag soft',text:'opcional'}) : null));
+  }
   else if (f.type === 'note') { w.append(h('div',{class:'note'}, f.paras.map(function(p){ return h('p',{text:p}); }))); }
   else if (f.type === 'text' || f.type === 'area' || f.type === 'email' || f.type === 'tel') append(w, buildText(f));
   else if (f.type === 'radio') append(w, buildChoice(f,false));
@@ -618,13 +681,13 @@ function changed(){
 }
 function etaMinutes(){
   var n = 0;
-  for (var i = Math.max(cur,0); i < STEPS.length; i++){ var m = STEPS[i].min; if (i === 3 && extraN() === 0) m = 0; n += m; }
+  for (var i = Math.max(cur,0); i < STEPS.length; i++) n += STEPS[i].min;
   return n;
 }
 function updateProgress(){
   var total = STEPS.length, pct = 0, label = '';
-  if (view === 'step'){ pct = Math.round((cur/total)*100); label = 'Faltam cerca de ' + etaMinutes() + ' min'; }
-  else if (view === 'done'){ pct = doneSaved ? 100 : Math.round((cur/total)*100); }
+  if (view === 'step'){ pct = Math.round(((cur+1)/total)*100); label = 'Faltam ~' + etaMinutes() + ' min'; }
+  else if (view === 'done'){ pct = doneSaved ? 100 : Math.round(((cur+1)/total)*100); }
   $('barfill').style.width = pct + '%'; $('bar').setAttribute('aria-valuenow', String(pct));
   $('eta').textContent = label;
   var d = $('dots'); d.textContent = '';
@@ -639,12 +702,11 @@ function updateNav(){
   if (view !== 'step'){ nav.hidden = true; return; }
   nav.hidden = false; ni.textContent = '';
   var last = cur === STEPS.length - 1;
-  var skip = STEPS[cur].optional && extraN() === 0 && !STEPS[cur].fields.some(function(f){ return f.id !== 'extra' && filled(A[f.id]); });
   ni.append(
     h('button',{type:'button',class:'btn ghost',onclick:function(){ go(cur-1); }, disabled: cur===0?true:null},'Voltar'),
-    h('div',{class:'grow',id:'status',text:'Rascunho salvo neste navegador'}),
+    h('div',{class:'grow',id:'status',text:'Rascunho salvo'}),
     last ? h('button',{type:'button',class:'btn primary',id:'sendbtn',onclick:submit},'Enviar contribuição')
-         : h('button',{type:'button',class:'btn primary',onclick:next}, skip ? 'Pular esta etapa' : 'Próxima')
+         : h('button',{type:'button',class:'btn primary',onclick:next},'Próxima')
   );
 }
 function stepFieldsMissing(i){ return missing().filter(function(m){ return m.step === i; }); }
@@ -693,31 +755,40 @@ function renderIntro(main){
   var days = Math.ceil((DEADLINE - new Date()) / 86400000);
   var prazoNote = days > 0 ? (days === 1 ? 'Falta 1 dia para o prazo.' : 'Faltam ' + days + ' dias para o prazo.') : 'O prazo informado já passou. Fale com a Secretaria Executiva antes de enviar.';
   var draft = loadDraft();
-  var card = h('section',{class:'card'});
-  card.append(
-    h('div',{class:'eyebrow',text:'Rede Saúde e Clima Brasil'}),
-    h('h1',{class:'step-title',text:'Contribuições da sociedade civil para a agenda de Saúde e Clima'}),
+  var card = h('section',{class:'card intro'});
+  var wave = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  wave.setAttribute('class','wave'); wave.setAttribute('viewBox','0 0 800 30'); wave.setAttribute('preserveAspectRatio','none'); wave.setAttribute('aria-hidden','true');
+  wave.innerHTML = '<path d="M0 14 C 130 34, 270 -6, 400 14 S 670 34, 800 10 L800 30 L0 30 Z" fill="#ffffff"/>';
+  var hero = h('div',{class:'hero'},
+    h('div',{class:'kicker',text:'Rede Saúde e Clima Brasil'}),
+    h('h1',{text:'Contribuições da sociedade civil para a agenda de Saúde e Clima'}),
+    h('p',{class:'lead',text:'Sua experiência e a dos seus territórios ajudam a orientar o que o governo faz na transição.'}),
+    h('div',{class:'pills'}, h('span',{class:'pill',text:'Mobilização Social'}), h('span',{class:'pill',text:'Educação e Saberes'}), h('span',{class:'pill',text:'Incidência Política'}))
+  );
+  hero.append(wave);
+  var body = h('div',{class:'intro-body'},
     h('p',null,'Prezadas e prezados membros da Rede Saúde e Clima Brasil,'),
     h('p',null,'Este formulário reúne prioridades, propostas e experiências da sociedade civil para fortalecer a agenda de Saúde e Clima no contexto da transição de governo. As respostas serão analisadas e sistematizadas pela Secretaria Executiva da Rede no documento técnico que subsidiará as ações do Departamento de Gestão Interfederativa e Participativa — DGIP/SE/MS.'),
     h('p',null,'Responda a partir da experiência concreta da sua organização, rede ou coletivo e de seus territórios de atuação. Se possível, construa a resposta com sua base, equipe ou coletivo. Uma prioridade bem justificada, acompanhada de evidência e proposta concreta, já constitui uma contribuição muito importante.'),
-    h('div',{class:'note'},
-      h('p',null,h('strong',null,'Tempo estimado: '),'15 a 20 minutos. A indicação de uma única prioridade é suficiente; as demais perguntas são opcionais quando assim indicado.'),
-      h('p',null,h('strong',null,'Prazo para resposta: '),'14 de dezembro de 2026, até 23h59, horário de Brasília. ' + prazoNote)
+    h('div',{class:'facts'},
+      h('div',{class:'fact'},h('b',{text:'10 a 12 min'}),h('span',{text:'Poucos campos são obrigatórios. Uma única prioridade já basta.'})),
+      h('div',{class:'fact'},h('b',{text:'Sem login'}),h('span',{text:'Não precisa de conta nem de login para responder. Pedimos só um e-mail para contato.'})),
+      h('div',{class:'fact'},h('b',{text:'Até 14/12'}),h('span',{text:'Prazo: 14 de dezembro de 2026, 23h59 (Brasília). ' + prazoNote}))
     ),
-    h('p',{class:'fine'},'Não é necessário fazer login nem criar conta para responder. Seu progresso é salvo automaticamente neste navegador, para você continuar depois no mesmo aparelho. Este formulário não coleta e-mail automaticamente: e-mail e telefone são opcionais.'),
-    h('p',{class:'fine'},'Os dados de contato, se informados, serão utilizados exclusivamente para esclarecimentos, validação das informações e eventual convite para entrevista ou reunião. A organização poderá solicitar que sua contribuição seja apresentada de forma agregada ou anônima.')
+    h('p',{class:'fine'},'Seu progresso é salvo automaticamente neste navegador, para você continuar depois no mesmo aparelho. O e-mail informado será usado exclusivamente para esclarecimentos, validação das informações e eventual convite para entrevista ou reunião. A organização poderá pedir que sua contribuição seja apresentada de forma agregada ou anônima.')
   );
   var act = h('div',{class:'actions'});
   if (draft){
     act.append(
-      h('button',{type:'button',class:'btn primary',onclick:function(){ A = draft.A; seen = draft.seen || {}; go(Math.min(Math.max(draft.cur||0,0),STEPS.length-1)); }},'Continuar de onde parei'),
+      h('button',{type:'button',class:'btn primary big',onclick:function(){ A = draft.A; seen = draft.seen || {}; go(Math.min(Math.max(draft.cur||0,0),STEPS.length-1)); }},'Continuar de onde parei'),
       h('button',{type:'button',class:'btn',onclick:function(){ A = {}; seen = {}; clearDraft(); go(0); }},'Começar do zero')
     );
-    card.append(h('div',{class:'note warn'},'Encontramos um rascunho salvo neste navegador.'), act);
+    body.append(h('div',{class:'note warn'},'Encontramos um rascunho salvo neste navegador.'), act);
   } else {
-    act.append(h('button',{type:'button',class:'btn primary',onclick:function(){ go(0); }},'Começar'));
-    card.append(act);
+    act.append(h('button',{type:'button',class:'btn primary big',onclick:function(){ go(0); }},'Começar'));
+    body.append(act);
   }
+  card.append(hero, body);
   main.append(card);
 }
 
@@ -780,11 +851,14 @@ function copyText(text, msgEl){
 function renderDone(main){
   var card = h('section',{class:'card','aria-labelledby':'dt'});
   if (doneSaved){
+    var ico = h('div',{class:'done-ico','aria-hidden':'true'});
+    ico.innerHTML = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1f6e46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     card.append(
+      ico,
       h('div',{class:'eyebrow',text:'Contribuição enviada'}),
       h('h1',{class:'step-title',id:'dt',text:'Resposta enviada com sucesso. Obrigada pela contribuição!'}),
       h('div',{class:'note good',role:'status'},
-        h('p',null,'Agradecemos a contribuição. As respostas serão analisadas e sistematizadas pela Secretaria Executiva da Rede Saúde e Clima Brasil para subsidiar o documento técnico dirigido ao DGIP/SE/MS. Caso você tenha autorizado contato, poderemos procurar sua organização para esclarecer ou aprofundar alguma informação.')
+        h('p',null,'Agradecemos a contribuição. As respostas serão analisadas e sistematizadas pela Secretaria Executiva da Rede Saúde e Clima Brasil para subsidiar o documento técnico dirigido ao DGIP/SE/MS. Poderemos procurar você pelo e-mail informado para esclarecer ou aprofundar alguma informação.')
       ),
       h('p',{class:'fine'},'Os campos do formulário foram limpos. Se outra organização ou pessoa do seu coletivo quiser responder neste mesmo aparelho, use o botão abaixo.')
     );
