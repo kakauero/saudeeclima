@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribuições Saúde e Clima – Rede Saúde e Clima Brasil</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f6f5; --surface:#ffffff; --ink:#10282c; --muted:#4b6165; --line:#d2dfdd;
+  --accent:#0a6b6f; --accent-ink:#ffffff; --accent-soft:#dff0ee; --amber:#8a5200; --amber-soft:#fff1d6;
+  --err:#b3261e; --err-soft:#fde8e6; --ok:#26734a; --ok-soft:#e1f3e8;
+  --font-display:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif;
+  --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;min-height:100%}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{display:flex;flex-direction:column;gap:6px;padding:10px 16px 8px;max-width:760px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
+.brand strong{font-family:var(--font-display);color:var(--ink);font-size:15px}
+.bar{height:6px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.dots{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:thin}
+.dot{flex:0 0 auto;min-width:34px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.dot[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dot.seen{color:var(--accent);border-color:var(--accent)}
+.dot.seen[aria-current="step"]{color:var(--accent-ink)}
+main{padding:20px 0 140px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-bottom:6px}
+.step-title{font-size:28px;margin-bottom:6px}
+.step-intro{color:var(--muted);margin:0 0 14px}
+.fields{display:flex;flex-direction:column;gap:22px;margin-top:18px}
+.field[hidden]{display:none}
+.q{display:block;font-weight:600;margin-bottom:4px}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--amber-soft);color:var(--amber);font-size:12px;font-weight:700;vertical-align:2px}
+.hint{display:block;color:var(--muted);font-size:15px;margin:0 0 8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:17px}
+textarea{resize:vertical;min-height:92px}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,textarea:focus{border-color:var(--accent);background:var(--surface)}
+.count{display:block;text-align:right;font-size:13px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt:has(input:disabled){opacity:.5;cursor:not-allowed}
+.opt input{margin-top:4px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--accent)}
+.opt .mark{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-left:6px;vertical-align:1px}
+.other-in{margin-top:6px}
+.limit{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 8px;font-variant-numeric:tabular-nums}
+.err{display:none;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--err-soft);color:var(--err);font-size:15px;font-weight:600}
+.field.bad .err{display:block}
+.field.bad input[type=text],.field.bad input[type=email],.field.bad input[type=tel],.field.bad textarea{border-color:var(--err)}
+.group-title{font-size:21px;padding-top:10px;border-top:2px solid var(--line)}
+.note{padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-size:16px}
+.note.warn{background:var(--amber-soft)}
+.note.good{background:var(--ok-soft)}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.mrow{padding:12px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mname{font-weight:600}
+.mdesc{font-size:15px;color:var(--muted);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (min-width:640px){.seg{grid-template-columns:repeat(4,1fr)}}
+.seg label{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;font-size:15px;background:var(--bg);min-height:42px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.mprog{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.rank{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rank li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--accent-soft)}
+.rank .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums}
+.rank .t{flex:1;font-weight:600}
+.mini{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px}
+.mini:disabled{opacity:.35;cursor:not-allowed}
+.prop{padding:12px 0;border-top:1px solid var(--line)}
+.prop:first-child{border-top:0}
+.prop .tt{font-weight:700;color:var(--accent);margin-bottom:6px}
+.review{display:flex;flex-direction:column;gap:8px}
+.rline{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;background:var(--bg);font-size:15px}
+.rline.miss{background:var(--err-soft);color:var(--err);font-weight:600}
+.rline.okk{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.link{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:6}
+.nav-in{max-width:760px;margin:0 auto;padding:10px 16px 10px;display:flex;gap:10px;align-items:center}
+.btn{min-height:46px;padding:0 18px;border-radius:11px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font-weight:700;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grow{flex:1;text-align:center;font-size:13px;color:var(--muted);line-height:1.3}
+.fine{font-size:14px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.ro{width:100%;min-height:150px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.sr-trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:420px){.step-title{font-size:24px}.card{padding:16px 14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><strong>Rede Saúde e Clima Brasil</strong><span id="eta"></span></div>
+    <div class="bar" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barfill"></i></div>
+    <div class="dots" id="dots" aria-label="Etapas"></div>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1"><noscript>Este formulário precisa de JavaScript para funcionar.</noscript></main>
+<nav class="bottom" id="nav" hidden><div class="nav-in" id="navin"></div></nav>
+<!-- Campo-armadilha contra robôs (pessoas não veem nem preenchem). Não remova. -->
+<div class="sr-trap" aria-hidden="true"><label>Não preencha este campo<input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ======================================================================
+   >>>>>  CONFIGURAÇÃO: COLE AQUI A URL DO SEU ENDPOINT  <<<<<
+   ----------------------------------------------------------------------
+   Exemplo (Formspree):  'https://formspree.io/f/abcdwxyz'
+   Troque o texto entre aspas abaixo pela URL que o serviço te der.
+   Enquanto estiver como 'COLE_AQUI...', o envio NÃO funciona e a página
+   mostra um aviso de configuração pendente.
+   ====================================================================== */
+var ENDPOINT = 'https://formspree.io/f/xppranea';
+/* ====================================================================== */
+
+var DEADLINE = new Date('2026-12-14T23:59:00-03:00');
+var VERSION = '2026-12-site-publico';
+var LS_KEY = 'rscb-contribuicoes-site-v1';
+
+var RISKS = ['Enchentes, alagamentos e deslizamentos','Secas e estiagens','Ondas de calor e temperaturas extremas','Queimadas e exposição à fumaça','Poluição do ar','Mudanças na qualidade ou disponibilidade da água','Alterações na produção de alimentos e insegurança alimentar e nutricional','Aumento ou mudança na distribuição de doenças transmitidas por vetores','Doenças respiratórias, cardiovasculares ou outros agravos associados ao clima','Impactos sobre a saúde mental','Deslocamentos, migrações, perda de moradia ou de meios de vida','Danos ou interrupções nos serviços de saúde'];
+var NOINFO = 'Não temos informação suficiente para avaliar';
+var EIXOS = ['Mobilização Social','Educação e Saberes','Incidência Política'];
+var LEVELS = ['Alta','Média','Baixa','Não é foco da nossa atuação'];
+var COMPS = [
+ {id:'gov',n:'Governança e coordenação intersetorial',d:'Articulação entre saúde, meio ambiente, assistência, educação e outros setores'},
+ {id:'fin',n:'Financiamento',d:'Orçamento, fundos e critérios de alocação para saúde e clima'},
+ {id:'sus',n:'Adaptação do SUS e atenção primária',d:'AdaptaSUS, unidades e serviços resilientes, cuidado nos territórios'},
+ {id:'vig',n:'Vigilância em saúde ambiental e climática',d:'Monitoramento, alertas e resposta a doenças e agravos ligados ao clima'},
+ {id:'eme',n:'Emergências e desastres',d:'Prevenção e resposta a enchentes, secas, calor extremo e queimadas'},
+ {id:'pct',n:'Povos e comunidades tradicionais',d:'Saúde indígena, quilombola, ribeirinha e de povos da floresta'},
+ {id:'jus',n:'Justiça climática e desigualdades',d:'Raça, gênero, território, renda e outras desigualdades'},
+ {id:'for',n:'Formação e educação permanente',d:'Profissionais de saúde, agentes comunitários, multiplicadores'},
+ {id:'dad',n:'Dados, evidências e saberes territoriais',d:'Produção, acesso e uso de dados e de conhecimento local'},
+ {id:'par',n:'Participação e controle social',d:'Conselhos, conferências, comitês e espaços de escuta'},
+ {id:'com',n:'Comunicação pública',d:'Informação acessível e enfrentamento da desinformação'},
+ {id:'int',n:'Cooperação internacional',d:'Posicionamento do Brasil nas COPs e redes globais de clima e saúde'}
+];
+var EXTRA = ['Não, vou seguir para a próxima etapa','Sim, quero indicar mais uma prioridade','Sim, quero indicar mais duas prioridades'];
+
+function h(tag, attrs){
+  var e = document.createElement(tag);
+  if (attrs) for (var k in attrs){
+    var v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (var i = 2; i < arguments.length; i++) append(e, arguments[i]);
+  return e;
+}
+function append(e, c){
+  if (c == null || c === false) return;
+  if (Array.isArray(c)) { c.forEach(function(x){ append(e, x); }); return; }
+  e.append(c.nodeType ? c : document.createTextNode(String(c)));
+}
+function $(id){ return document.getElementById(id); }
+function filled(v){ return Array.isArray(v) ? v.length > 0 : (v != null && String(v).trim() !== ''); }
+
+var A = {};
+var cur = 0;
+var view = 'intro';
+var seen = {};
+var doneSaved = false, doneErr = '';
+var wraps = [];
+var saveTimer = null;
+
+function persist(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify({A:A,cur:cur,seen:seen,t:Date.now()})); setStatus('Rascunho salvo neste navegador'); } catch(e){ setStatus(''); }
+  }, 400);
+}
+function setStatus(t){ var s = $('status'); if (s) s.textContent = t; }
+function loadDraft(){
+  try { var raw = localStorage.getItem(LS_KEY); if (!raw) return null; var d = JSON.parse(raw); if (d && d.A && Object.keys(d.A).length) return d; } catch(e){}
+  return null;
+}
+function clearDraft(){ clearTimeout(saveTimer); try { localStorage.removeItem(LS_KEY); } catch(e){} }
+function set(id, v){ A[id] = v; persist(); changed(); }
+
+function T(id,label,o){ return Object.assign({id:id,type:'text',label:label},o); }
+function AR(id,label,o){ return Object.assign({id:id,type:'area',label:label,maxlen:800,rows:4},o); }
+function R(id,label,opts,o){ return Object.assign({id:id,type:'radio',label:label,opts:opts},o); }
+function C(id,label,opts,o){ return Object.assign({id:id,type:'checks',label:label,opts:opts},o); }
+function HD(id,text,o){ return Object.assign({id:id,type:'heading',text:text},o); }
+function NT(id,html,o){ return Object.assign({id:id,type:'note',paras:html},o); }
+
+function extraN(){ var x = A.extra; return x === EXTRA[1] ? 1 : x === EXTRA[2] ? 2 : 0; }
+function altaList(){ return COMPS.filter(function(c){ return A['m_'+c.id] === 'Alta'; }); }
+function realRisks(list){ return (list||[]).filter(function(x){ return x !== NOINFO; }); }
+
+function prio(n){
+  var req = n === 1, p = 'p'+n+'_';
+  var vis = function(){ return n === 1 || extraN() >= n-1; };
+  return [
+    HD(p+'h','Prioridade '+n+(req?'':' (opcional)'),{show:vis}),
+    T(p+'titulo','Título da prioridade, em uma frase',{req:req,maxlen:140,show:vis}),
+    AR(p+'mudanca','O que é a prioridade e que mudança ela busca produzir?',{req:req,show:vis}),
+    AR(p+'justificativa','Por que ela é prioritária? Quem é mais afetado e que evidências, dados ou experiências sustentam isso?',{req:req,maxlen:1000,show:vis}),
+    C(p+'riscos','Com quais riscos climáticos ou impactos sobre a saúde esta prioridade está relacionada?',RISKS,{hint:'Selecione todos os que se aplicam. O ponto laranja marca o que você indicou para o seu território.',other:'Outros',tail:NOINFO,mark:true,show:vis}),
+    AR(p+'resultado','Como será possível perceber que essa prioridade avançou?',{hint:'Indique o resultado esperado, a mudança observável, uma meta ou um indicador possível.',maxlen:500,rows:3,show:vis}),
+    R(p+'eixo','Eixo da Rede ao qual se relaciona',EIXOS.concat(['Mais de um eixo']),{req:req,show:vis}),
+    C(p+'ambito','Âmbito de ação',['Federal','Estadual','Municipal','Territórios e comunidades','Espaços internacionais (COPs e redes globais)'],{show:vis}),
+    R(p+'horizonte','Horizonte',['Nos primeiros meses do novo governo','Até o fim de 2027','Até 2030','Ação contínua'],{show:vis}),
+    T(p+'territorios','Territórios onde o problema é mais crítico',{maxlen:300,show:vis})
+  ];
+}
+
+var STEPS = [
+ {title:'Quem responde', short:'Quem', min:2, intro:'Estas respostas mostram a diversidade de organizações, territórios e populações da Rede. Só os campos com o selo “obrigatório” precisam ser preenchidos.', fields:[
+   T('org','Nome da organização, rede ou coletivo',{req:true,ac:'organization'}),
+   R('tipo','Tipo de organização',['Organização da sociedade civil','Movimento social ou coletivo de base','Povos e comunidades tradicionais, indígenas ou quilombolas','Universidade ou instituto de pesquisa','Associação profissional ou científica','Instituição pública'],{req:true,other:'Outro'}),
+   T('resp','Nome da pessoa responsável pelo preenchimento',{req:true,ac:'name'}),
+   R('funcao','Qual é a função ou vínculo da pessoa que está respondendo?',['Coordenação ou direção','Representação institucional','Área técnica ou pesquisa','Comunicação ou mobilização','Integrante de movimento, coletivo ou organização de base'],{other:'Outro',tail:'Prefiro não informar'}),
+   T('email','E-mail para eventual contato (opcional)',{type:'email',ac:'email',ph:'nome@organizacao.org',hint:'Só preencha se aceitar ser contatada(o). Pode deixar em branco.'}),
+   T('tel','Telefone/WhatsApp para eventual contato (opcional)',{type:'tel',ac:'tel',im:'tel'}),
+   R('contato','A organização aceita ser contatada para uma entrevista, reunião ou validação das informações?',['Sim','Não','Talvez, dependendo do tema e da disponibilidade'],{req:true}),
+   NT('lgpd',['Os dados de contato serão usados somente para esclarecimentos, validação das informações e eventual convite para entrevista ou reunião. Este formulário não exige login nem coleta e-mail automaticamente: e-mail e telefone são opcionais e só são registrados se você informar.'])
+ ]},
+ {title:'Território e riscos climáticos', short:'Território', min:3, intro:'Aqui entendemos onde sua organização atua e quais riscos do clima já aparecem na saúde das pessoas.', fields:[
+   C('regioes','Regiões de atuação',['Norte','Nordeste','Centro-Oeste','Sudeste','Sul','Atuação nacional'],{req:true,hint:'“Atuação nacional” pode ser marcada junto com uma ou mais regiões.'}),
+   AR('estados','Estados e municípios/territórios onde atuam',{hint:'Resposta livre. Escreva como preferir.',maxlen:500,rows:3}),
+   C('contexto','Contexto territorial',['Amazônia','Cerrado','Caatinga/Semiárido','Mata Atlântica','Pantanal','Pampa','Zona costeira e marinha','Contexto urbano e periferias'],{other:'Outro'}),
+   C('pops','Populações com as quais a organização atua',['Povos indígenas','Quilombolas','Ribeirinhos, extrativistas e populações da floresta','Agricultores familiares','Populações urbanas periféricas','Mulheres','Juventudes','Pessoas idosas','Crianças','Pessoas com deficiência','Profissionais de saúde'],{other:'Outro'}),
+   C('eixos','Eixos da Rede em que a organização mais atua',EIXOS,{req:true}),
+   C('riscos','Quais riscos ou eventos relacionados à mudança do clima são mais relevantes nos territórios em que sua organização atua?',RISKS,{hint:'Marque todos os que se aplicam.',other:'Outros',tail:NOINFO}),
+   AR('afetados','Quais grupos, serviços ou políticas públicas são mais afetados por esses riscos no território?',{hint:'Se possível, indique o grupo afetado, o problema observado e o território.',maxlen:800,show:function(){ return realRisks(A.riscos).length > 0 || filled(A.riscos__o); }})
+ ]},
+ {title:'Prioridade 1', short:'Prioridade 1', min:3, intro:'Indique uma prioridade principal e, se desejar, até duas prioridades adicionais. Para facilitar o preenchimento, a Prioridade 1 é obrigatória; as Prioridades 2 e 3 são opcionais.', fields: prio(1)},
+ {title:'Prioridades adicionais', short:'Mais prioridades', min:1, optional:true, intro:'Esta etapa é opcional. Se preferir, siga em frente sem preencher nada aqui.', fields:[
+   R('extra','Quer indicar outras prioridades?',EXTRA,{})
+ ].concat(prio(2),prio(3))},
+ {title:'Componentes estratégicos e propostas', short:'Componentes', min:3, intro:'Classifique cada componente. Depois escolha os três que mais merecem atenção imediata e deixe uma proposta concreta para cada um. Não é preciso propor algo para todos os componentes.', fields:[
+   {id:'matriz',type:'custom',label:'Qual a prioridade de cada componente para fortalecer a agenda de Saúde e Clima?',hint:'Uma resposta por linha.',custom:'matrix'},
+   {id:'top3',type:'custom',label:'Entre os componentes classificados como “Alta”, selecione os três que deveriam receber atenção imediata do DGIP/SE/MS nos próximos dois anos.',hint:'Escolha até três. A ordem em que você marca é a ordem de prioridade; use as setas para reorganizar.',custom:'top3',show:function(){ return true; }},
+   {id:'props',type:'custom',label:'Para cada um dos três componentes prioritários, indique uma proposta concreta.',hint:'Informe: o que deve ser feito, quem deve liderar, em que prazo, quais recursos ou apoios são necessários, como a sociedade civil participará e o que poderá mudar na vida das pessoas.',custom:'props',show:function(){ return (A.top3||[]).length > 0; }},
+   C('apoio','Que apoio, recurso ou condição seria mais importante para viabilizar essa proposta?',['Recursos orçamentários ou financiamento','Apoio técnico','Formação ou capacitação','Dados e informações','Articulação entre órgãos e entes federados','Participação social e controle social','Comunicação pública'],{other:'Outro',show:function(){ return (A.top3||[]).length > 0; }}),
+   AR('novocomp','Há algum componente que não está na lista e deveria estar?',{maxlen:500,rows:3})
+ ]},
+ {title:'O que esperar do DGIP/SE/MS', short:'DGIP', min:3, intro:'Estas respostas orientam as recomendações ao Departamento de Gestão Interfederativa e Participativa, com foco na gestão entre os entes federados e na participação social.', fields:[
+   C('funcoes','Em quais funções o DGIP/SE/MS deveria concentrar sua atuação para fortalecer a agenda de Saúde e Clima?',['Articular União, estados e municípios','Apoiar a inclusão da agenda nos instrumentos de planejamento do SUS','Fortalecer a participação e o controle social','Apoiar a construção de planos estaduais e municipais','Promover articulação entre saúde, meio ambiente, assistência social, agricultura, defesa civil e outros setores','Apoiar vigilância, dados, alertas e resposta','Apoiar formação e educação permanente','Mobilizar financiamento e orçamento','Fortalecer comunicação pública e acesso à informação','Sistematizar e divulgar experiências dos territórios'],{hint:'Selecione até cinco opções.',max:5,other:'Outro'}),
+   AR('interfed','Como o DGIP pode fortalecer a agenda de Saúde e Clima na gestão interfederativa (União, estados e municípios)?',{maxlen:800}),
+   C('espacos','Em quais espaços de participação social a agenda de Saúde e Clima deveria ser incorporada?',['Conselhos de saúde','Conferências de saúde','Comitês e grupos de trabalho do MS','Fóruns e instâncias interfederativas','Espaços de povos e comunidades tradicionais'],{other:'Outro'}),
+   AR('partreal','Como garantir que territórios e populações afetadas participem de forma real, e não apenas simbólica, da formulação e do acompanhamento das políticas?',{maxlen:800}),
+   {id:'acoes',type:'custom',label:'Indique até três ações concretas que o DGIP/SE/MS poderia assumir em 2027.',hint:'Para cada ação, informe, se possível: objetivo, responsável ou parceiro principal, prazo inicial e resultado esperado.',custom:'acoes'}
+ ]},
+ {title:'Transição de governo', short:'Transição', min:3, intro:'Aqui identificamos o que deve ser preservado e o que pode se perder na transição, e quem precisa ser ouvido.', fields:[
+   C('contin','Quais políticas, programas e compromissos precisam ter continuidade?',['Plano de Ação em Saúde de Belém','AdaptaSUS','Mais Saúde Amazônia'],{other:'Outro'}),
+   AR('contin_pq','Por que eles devem continuar e o que precisaria mudar ou ser aprimorado?',{maxlen:800,show:function(){ return filled(A.contin); }}),
+   AR('preservar','Que capacidades, espaços de participação, equipes, dados, instrumentos ou processos precisam ser preservados para evitar retrocessos durante a transição?',{maxlen:800}),
+   AR('riscos_trans','Quais são os principais riscos de descontinuidade ou retrocesso na transição de governo?',{maxlen:800}),
+   AR('risco_grave','Qual seria o risco mais grave de descontinuidade para a saúde da população no seu território?',{hint:'Limite recomendado: 1.000 caracteres.',maxlen:1000}),
+   AR('ausentes','Quem precisa estar na mesa e ainda não está?',{hint:'Indique grupos, territórios, órgãos públicos ou setores ausentes.',maxlen:600,rows:3}),
+   AR('interloc','Quais interlocuções a Rede deveria priorizar nos próximos meses?',{maxlen:600,rows:3})
+ ]},
+ {title:'Experiências, evidências e disponibilidade', short:'Experiências', min:2, intro:'Esta etapa recolhe práticas dos territórios e materiais que podem embasar o documento. Tudo aqui é opcional.', fields:[
+   AR('exper','Que experiência ou prática do seu território poderia inspirar uma política pública de Saúde e Clima?',{hint:'Conte o que é feito, com quem, onde e que resultados já apareceram.',maxlen:1000}),
+   AR('links','Links de estudos, relatórios, vídeos ou outros materiais de apoio',{hint:'Informe um link por linha. Podem ser incluídos estudos, relatórios, notas técnicas, vídeos, protocolos, planos, reportagens ou outros materiais que ajudem a comprovar a prioridade ou a proposta apresentada.',maxlen:1000,rows:4,ph:'https://'}),
+   C('dispoe','Sua organização dispõe de dados, documentos, relatos ou pessoas que poderiam contribuir para uma etapa posterior de aprofundamento ou validação?',['Sim, podemos compartilhar materiais','Sim, podemos participar de entrevista ou reunião','Sim, podemos indicar outras pessoas ou organizações','Não temos disponibilidade neste momento'],{other:'Outro',tail:null,exclusive:'Não temos disponibilidade neste momento'}),
+   C('seguir','Como a sua organização pode seguir contribuindo?',['Participar da reunião de validação do documento','Revisar a minuta','Apresentar uma experiência do território','Ajudar a mobilizar outras organizações e comunidades'],{other:'Outro',show:function(){ return (A.dispoe||[]).indexOf('Não temos disponibilidade neste momento') < 0; }})
+ ]},
+ {title:'Encerramento e consentimento', short:'Envio', min:1, intro:'Última etapa. Confira o resumo e envie.', fields:[
+   AR('comentarios','Comentários finais ou temas que o formulário não contemplou',{maxlen:800,rows:3}),
+   R('ident','Como sua organização pode ser identificada no Documento técnico?',['Pode ser citada nominalmente, com o nome da organização','Pode ser citada apenas de forma agregada, sem identificação individual','Prefere que a contribuição não seja identificada'],{hint:'Se você não responder, a contribuição será tratada de forma agregada.'}),
+   {id:'ciente',type:'single',req:true,label:'Estou ciente de que as respostas serão sistematizadas pela Secretaria Executiva da Rede Saúde e Clima Brasil e reunidas no Documento técnico para subsidiar as ações do DGIP/SE/MS.',hint:'A participação é voluntária. A organização poderá solicitar esclarecimentos sobre o uso de sua contribuição e poderá indicar, antes da publicação, se prefere que sua identificação seja retirada ou apresentada de forma agregada.',check:'Estou ciente e de acordo'},
+   {id:'revisao',type:'custom',label:'Resumo da sua resposta',custom:'review'}
+ ]}
+];
+
+function allFields(){ var out = []; STEPS.forEach(function(s,i){ s.fields.forEach(function(f){ out.push({f:f,step:i}); }); }); return out; }
+function visible(f){ return f.show ? !!f.show() : true; }
+function isData(f){ return f.type !== 'heading' && f.type !== 'note' && f.type !== 'custom'; }
+
+function valText(f){
+  var v = A[f.id];
+  if (f.type === 'radio'){
+    if (v === '__outro') return 'Outro: ' + (A[f.id+'__o']||'(não especificado)');
+    return v || '';
+  }
+  if (f.type === 'checks'){
+    if (!Array.isArray(v) || !v.length) return '';
+    return v.map(function(x){ return x === '__outro' ? ('Outro: ' + (A[f.id+'__o']||'(não especificado)')) : x; }).join('; ');
+  }
+  if (f.type === 'single') return v ? f.check : '';
+  return v ? String(v).trim() : '';
+}
+function compName(id){ var c = COMPS.filter(function(x){ return x.id === id; })[0]; return c ? c.n : id; }
+function pairs(){
+  var out = [];
+  STEPS.forEach(function(s){
+    var block = [];
+    s.fields.forEach(function(f){
+      if (!visible(f)) return;
+      if (f.type === 'heading' || f.type === 'note') return;
+      if (f.type === 'custom'){
+        if (f.custom === 'matrix') COMPS.forEach(function(c){ if (A['m_'+c.id]) block.push(['Componente: '+c.n, A['m_'+c.id]]); });
+        if (f.custom === 'top3') (A.top3||[]).forEach(function(id,i){ block.push([(i+1)+'º componente para atenção imediata', compName(id)]); });
+        if (f.custom === 'props') (A.top3||[]).forEach(function(id){ if (filled(A['prop_'+id])) block.push(['Proposta: '+compName(id), A['prop_'+id].trim()]); });
+        if (f.custom === 'acoes') [1,2,3].forEach(function(i){ if (filled(A['acao'+i])) block.push(['Ação '+i+' para o DGIP em 2027', A['acao'+i].trim()]); });
+        return;
+      }
+      var t = valText(f);
+      if (t) block.push([f.label || f.id, t]);
+    });
+    if (block.length) out.push({title:s.title, items:block});
+  });
+  return out;
+}
+function toText(){
+  var NLC = String.fromCharCode(10);
+  var lines = ['CONTRIBUIÇÕES DA SOCIEDADE CIVIL – AGENDA DE SAÚDE E CLIMA','Rede Saúde e Clima Brasil · enviado em ' + new Date().toLocaleString('pt-BR'),''];
+  pairs().forEach(function(b){
+    lines.push('== ' + b.title.toUpperCase() + ' ==');
+    b.items.forEach(function(p){ lines.push('• ' + p[0]); lines.push('  ' + String(p[1]).split(NLC).join(NLC+'  ')); });
+    lines.push('');
+  });
+  return lines.join(NLC);
+}
+/* Dados que vão para o seu endpoint: chaves curtas (uma coluna por chave) + um texto completo legível */
+function record(){
+  var r = {};
+  allFields().forEach(function(x){
+    var f = x.f; if (!visible(f) || !isData(f)) return;
+    var t = valText(f);
+    if (t) r[f.id] = t;
+  });
+  COMPS.forEach(function(c){ if (A['m_'+c.id]) r['componente_'+c.id] = A['m_'+c.id]; });
+  if ((A.top3||[]).length) r.componentes_prioritarios = A.top3.map(function(id,i){ return (i+1)+'. '+compName(id); }).join(' | ');
+  (A.top3||[]).forEach(function(id){ if (filled(A['prop_'+id])) r['proposta_'+id] = A['prop_'+id].trim(); });
+  [1,2,3].forEach(function(i){ if (filled(A['acao'+i])) r['acao_2027_'+i] = A['acao'+i].trim(); });
+  return r;
+}
+
+function missing(){
+  var out = [];
+  allFields().forEach(function(x){
+    var f = x.f; if (!visible(f)) return;
+    var v = A[f.id], bad = false, msg = 'Preencha este campo para continuar.';
+    if (f.type === 'email' && filled(v) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim())) { bad = true; msg = 'Digite um e-mail válido, por exemplo nome@organizacao.org, ou deixe o campo em branco.'; }
+    else if (f.req){
+      if (f.type === 'single') { bad = !v; msg = 'Marque a ciência para enviar.'; }
+      else if (f.type === 'checks') { bad = !(Array.isArray(v) && v.length); msg = 'Marque ao menos uma opção.'; }
+      else if (f.type === 'radio') { bad = !v; msg = 'Escolha uma opção.'; }
+      else bad = !filled(v);
+    }
+    if (bad) out.push({f:f,step:x.step,msg:msg});
+  });
+  return out;
+}
+
+function counterFor(inp, max){
+  var c = h('span',{class:'count','aria-hidden':'true'});
+  function u(){ c.textContent = inp.value.length + ' / ' + max; }
+  inp.addEventListener('input', u); u();
+  return c;
+}
+function labelEl(f, forId){
+  var q = h(forId ? 'label' : 'span', {class:'q', for:forId, id:'q_'+f.id}, f.label);
+  if (f.req) q.append(h('span',{class:'tag',text:'obrigatório'}));
+  return q;
+}
+function errEl(f){ return h('div',{class:'err',id:'e_'+f.id,role:'alert'}); }
+
+function buildText(f){
+  var id = 'i_'+f.id;
+  var area = f.type === 'area';
+  var inp = h(area?'textarea':'input', {id:id, rows:area?(f.rows||4):null, maxlength:f.maxlen||(area?800:200), placeholder:f.ph, type:area?null:(f.type==='text'?'text':f.type), autocomplete:f.ac, inputmode:f.im});
+  inp.value = A[f.id] || '';
+  inp.addEventListener('input', function(){ set(f.id, inp.value); clearErr(f); });
+  var parts = [labelEl(f,id)];
+  if (f.hint) parts.push(h('span',{class:'hint',text:f.hint,id:'h_'+f.id}));
+  if (f.hint) inp.setAttribute('aria-describedby','h_'+f.id);
+  parts.push(inp);
+  if (area) parts.push(counterFor(inp, f.maxlen||800));
+  parts.push(errEl(f));
+  return parts;
+}
+
+function buildChoice(f, multi){
+  var name = 'c_'+f.id;
+  var grp = h('div',{class:'opts'});
+  var inputs = [];
+  var otherIn = null;
+  var counter = f.max ? h('div',{class:'limit',role:'status'}) : null;
+  function isOn(val){ return multi ? (A[f.id]||[]).indexOf(val) >= 0 : A[f.id] === val; }
+  function sync(){
+    inputs.forEach(function(it){ it.input.checked = isOn(it.val); });
+    if (otherIn) otherIn.hidden = !isOn('__outro');
+    if (multi && f.max){
+      var n = (A[f.id]||[]).length;
+      counter.textContent = n + ' de ' + f.max + ' selecionadas';
+      inputs.forEach(function(it){ it.input.disabled = !it.input.checked && n >= f.max; });
+    }
+  }
+  function choose(val, checked){
+    if (!multi){ A[f.id] = val; }
+    else {
+      var arr = (A[f.id]||[]).slice();
+      var ex = f.exclusive || f.tail;
+      if (checked){
+        if (val === ex) arr = [val];
+        else { arr = arr.filter(function(x){ return x !== ex; }); if (arr.indexOf(val) < 0) arr.push(val); }
+      } else arr = arr.filter(function(x){ return x !== val; });
+      A[f.id] = arr;
+    }
+    persist(); sync(); clearErr(f); changed();
+  }
+  function opt(val, text, extra){
+    var input = h('input',{type:multi?'checkbox':'radio',name:name,value:val});
+    input.addEventListener('change', function(){ choose(val, input.checked); });
+    inputs.push({input:input,val:val});
+    return h('label',{class:'opt'}, input, h('span',null,text, extra||null));
+  }
+  var terr = (f.mark && Array.isArray(A.riscos)) ? A.riscos : [];
+  f.opts.forEach(function(o){
+    grp.append(opt(o,o, (f.mark && terr.indexOf(o) >= 0) ? h('span',{class:'mark',title:'Indicado para o seu território','aria-label':'indicado para o seu território'}) : null));
+  });
+  if (f.other){
+    grp.append(opt('__outro', f.other + ':'));
+    otherIn = h('input',{type:'text',class:'other-in',maxlength:200,'aria-label':f.other+', especifique',placeholder:'Especifique'});
+    otherIn.value = A[f.id+'__o'] || '';
+    otherIn.addEventListener('input', function(){ A[f.id+'__o'] = otherIn.value; persist(); });
+    grp.append(otherIn);
+  }
+  if (f.tail) grp.append(opt(f.tail, f.tail));
+  var fs = h('fieldset',{'aria-describedby':f.hint?('h_'+f.id):null});
+  fs.append(h('legend',null,labelEl(f,null)));
+  if (f.hint) fs.append(h('span',{class:'hint',id:'h_'+f.id,text:f.hint}));
+  if (counter) fs.append(counter);
+  fs.append(grp, errEl(f));
+  sync();
+  return [fs];
+}
+
+function buildSingle(f){
+  var input = h('input',{type:'checkbox',id:'i_'+f.id});
+  input.checked = !!A[f.id];
+  input.addEventListener('change', function(){ set(f.id, input.checked); clearErr(f); });
+  return [
+    labelEl(f,null),
+    f.hint ? h('span',{class:'hint',text:f.hint}) : null,
+    h('label',{class:'opt',for:'i_'+f.id}, input, h('span',{text:f.check})),
+    errEl(f)
+  ];
+}
+function clearErr(f){ var w = document.querySelector('[data-fid="'+f.id+'"]'); if (w) w.classList.remove('bad'); }
+
+var customs = {};
+function buildCustom(f){
+  var body = h('div',{class:'cbody'});
+  var parts = [labelEl(f,null)];
+  if (f.hint) parts.push(h('span',{class:'hint',text:f.hint}));
+  parts.push(body);
+  var obj = customs[f.custom](f, body);
+  customs.__list.push(obj);
+  return parts;
+}
+customs.__list = [];
+
+customs.matrix = function(f, body){
+  var prog = h('div',{class:'mprog',role:'status'});
+  body.append(prog);
+  COMPS.forEach(function(c){
+    var name = 'm_'+c.id;
+    var seg = h('div',{class:'seg',role:'radiogroup','aria-label':c.n});
+    LEVELS.forEach(function(l){
+      var input = h('input',{type:'radio',name:name,value:l});
+      input.checked = A[name] === l;
+      input.addEventListener('change', function(){ A[name] = l; persist(); changed(); });
+      seg.append(h('label',null,input,h('span',{text:l})));
+    });
+    body.append(h('div',{class:'mrow'}, h('div',{class:'mname',text:c.n}), h('div',{class:'mdesc',text:c.d}), seg));
+  });
+  return {update:function(){
+    var n = COMPS.filter(function(c){ return A['m_'+c.id]; }).length;
+    prog.textContent = n + ' de ' + COMPS.length + ' componentes classificados';
+  }};
+};
+
+customs.top3 = function(f, body){
+  var sig = null;
+  function pruneAndSig(){
+    var altas = altaList().map(function(c){ return c.id; });
+    var t = (A.top3||[]).filter(function(id){ return altas.indexOf(id) >= 0; });
+    if (t.length !== (A.top3||[]).length) { A.top3 = t; persist(); }
+    return altas.join(',') + '|' + t.join(',');
+  }
+  function render(){
+    body.textContent = '';
+    var altas = altaList(), t = A.top3 || [];
+    if (!altas.length){
+      body.append(h('div',{class:'note warn'},'Para escolher, classifique ao menos um componente como “Alta” na matriz acima. Se preferir, pule esta pergunta.'));
+      return;
+    }
+    body.append(h('div',{class:'limit',role:'status'}, t.length + ' de 3 selecionados'));
+    var pick = h('div',{class:'pick'});
+    altas.forEach(function(c){
+      var on = t.indexOf(c.id) >= 0;
+      pick.append(h('button',{type:'button',class:'chip','aria-pressed':on?'true':'false',disabled:(!on && t.length >= 3)?true:null,onclick:function(){
+        var arr = (A.top3||[]).slice();
+        var i = arr.indexOf(c.id);
+        if (i >= 0) arr.splice(i,1); else if (arr.length < 3) arr.push(c.id);
+        A.top3 = arr; persist(); changed();
+      }}, c.n));
+    });
+    body.append(pick);
+    if (t.length){
+      var ol = h('ol',{class:'rank','aria-label':'Ordem de prioridade'});
+      t.forEach(function(id,i){
+        function mv(d){ var arr = A.top3.slice(); var x = arr.splice(i,1)[0]; arr.splice(i+d,0,x); A.top3 = arr; persist(); changed(); }
+        ol.append(h('li',null,
+          h('span',{class:'n',text:String(i+1)}),
+          h('span',{class:'t',text:compName(id)}),
+          h('button',{type:'button',class:'mini','aria-label':'Subir '+compName(id),disabled:i===0?true:null,onclick:function(){ mv(-1); }},'▲'),
+          h('button',{type:'button',class:'mini','aria-label':'Descer '+compName(id),disabled:i===t.length-1?true:null,onclick:function(){ mv(1); }},'▼')
+        ));
+      });
+      body.append(ol);
+    }
+  }
+  return {update:function(force){ var s = pruneAndSig(); if (s !== sig || force){ sig = s; render(); } }};
+};
+
+customs.props = function(f, body){
+  var sig = null;
+  function render(){
+    body.textContent = '';
+    (A.top3||[]).forEach(function(id,i){
+      var tid = 'prop_'+id;
+      var ta = h('textarea',{id:'i_'+tid,rows:5,maxlength:1000,'aria-label':'Proposta para '+compName(id),placeholder:'O que fazer, quem lidera, prazo, apoios necessários, participação da sociedade civil, o que muda na vida das pessoas'});
+      ta.value = A[tid] || '';
+      ta.addEventListener('input', function(){ A[tid] = ta.value; persist(); });
+      body.append(h('div',{class:'prop'}, h('div',{class:'tt',text:(i+1)+'º · '+compName(id)}), ta, counterFor(ta,1000)));
+    });
+  }
+  return {update:function(force){ var s = (A.top3||[]).join(','); if (s !== sig || force){ sig = s; render(); } }};
+};
+
+customs.acoes = function(f, body){
+  var wrapsA = [];
+  [1,2,3].forEach(function(i){
+    var key = 'acao'+i;
+    var ta = h('textarea',{id:'i_'+key,rows:3,maxlength:500,'aria-label':'Ação '+i,placeholder:'Ação '+i+': objetivo, responsável ou parceiro principal, prazo inicial, resultado esperado'});
+    ta.value = A[key] || '';
+    ta.addEventListener('input', function(){ A[key] = ta.value; persist(); changed(); });
+    var w = h('div',{class:'prop'}, h('div',{class:'tt',text:'Ação '+i}), ta, counterFor(ta,500));
+    wrapsA.push(w); body.append(w);
+  });
+  return {update:function(){
+    wrapsA[1].hidden = !(filled(A.acao1) || filled(A.acao2) || filled(A.acao3));
+    wrapsA[2].hidden = !(filled(A.acao2) || filled(A.acao3));
+  }};
+};
+
+customs.review = function(f, body){
+  function render(){
+    body.textContent = '';
+    var miss = missing();
+    var box = h('div',{class:'review'});
+    if (!miss.length) box.append(h('div',{class:'rline okk'},'Todos os campos obrigatórios estão preenchidos.'));
+    else miss.forEach(function(m){
+      box.append(h('div',{class:'rline miss'}, h('span',{text:'Falta: '+(m.f.label||m.f.id)}), h('button',{type:'button',class:'link',onclick:function(){ gotoField(m); }},'Ir')));
+    });
+    var np = [1,2,3].filter(function(n){ return filled(A['p'+n+'_titulo']) && (n === 1 || extraN() >= n-1); }).length;
+    var nc = COMPS.filter(function(c){ return A['m_'+c.id]; }).length;
+    box.append(h('div',{class:'rline'},h('span',{text:'Prioridades indicadas'}),h('strong',{text:String(np)})));
+    box.append(h('div',{class:'rline'},h('span',{text:'Componentes classificados'}),h('strong',{text:nc+' de '+COMPS.length})));
+    box.append(h('div',{class:'rline'},h('span',{text:'Propostas por componente'}),h('strong',{text:String((A.top3||[]).filter(function(id){ return filled(A['prop_'+id]); }).length)})));
+    body.append(box);
+  }
+  var last = '';
+  return {update:function(){ var s = JSON.stringify([missing().map(function(m){return m.f.id;}),A.p1_titulo,A.p2_titulo,A.p3_titulo,A.extra,A.top3]) + COMPS.map(function(c){return A['m_'+c.id]||'';}).join(); if (s !== last){ last = s; render(); } }};
+};
+
+function buildField(f){
+  var w = h('div',{class:'field','data-fid':f.id});
+  if (f.type === 'heading') { w.append(h('h3',{class:'group-title',text:f.text})); }
+  else if (f.type === 'note') { w.append(h('div',{class:'note'}, f.paras.map(function(p){ return h('p',{text:p}); }))); }
+  else if (f.type === 'text' || f.type === 'area' || f.type === 'email' || f.type === 'tel') append(w, buildText(f));
+  else if (f.type === 'radio') append(w, buildChoice(f,false));
+  else if (f.type === 'checks') append(w, buildChoice(f,true));
+  else if (f.type === 'single') append(w, buildSingle(f));
+  else if (f.type === 'custom') append(w, buildCustom(f));
+  wraps.push({f:f,el:w});
+  return w;
+}
+function changed(){
+  wraps.forEach(function(x){ x.el.hidden = !visible(x.f); });
+  customs.__list.forEach(function(c){ c.update && c.update(); });
+  updateNav();
+  updateProgress();
+}
+function etaMinutes(){
+  var n = 0;
+  for (var i = Math.max(cur,0); i < STEPS.length; i++){ var m = STEPS[i].min; if (i === 3 && extraN() === 0) m = 0; n += m; }
+  return n;
+}
+function updateProgress(){
+  var total = STEPS.length, pct = 0, label = '';
+  if (view === 'step'){ pct = Math.round((cur/total)*100); label = 'Faltam cerca de ' + etaMinutes() + ' min'; }
+  else if (view === 'done'){ pct = doneSaved ? 100 : Math.round((cur/total)*100); }
+  $('barfill').style.width = pct + '%'; $('bar').setAttribute('aria-valuenow', String(pct));
+  $('eta').textContent = label;
+  var d = $('dots'); d.textContent = '';
+  if (view !== 'step') { d.hidden = true; return; }
+  d.hidden = false;
+  STEPS.forEach(function(s,i){
+    d.append(h('button',{type:'button',class:'dot'+(seen[i]&&i!==cur?' seen':''),title:s.title,'aria-label':'Etapa '+(i+1)+': '+s.title,'aria-current':i===cur?'step':null,onclick:function(){ go(i); }}, String(i+1)));
+  });
+}
+function updateNav(){
+  var nav = $('nav'), ni = $('navin');
+  if (view !== 'step'){ nav.hidden = true; return; }
+  nav.hidden = false; ni.textContent = '';
+  var last = cur === STEPS.length - 1;
+  var skip = STEPS[cur].optional && extraN() === 0 && !STEPS[cur].fields.some(function(f){ return f.id !== 'extra' && filled(A[f.id]); });
+  ni.append(
+    h('button',{type:'button',class:'btn ghost',onclick:function(){ go(cur-1); }, disabled: cur===0?true:null},'Voltar'),
+    h('div',{class:'grow',id:'status',text:'Rascunho salvo neste navegador'}),
+    last ? h('button',{type:'button',class:'btn primary',id:'sendbtn',onclick:submit},'Enviar contribuição')
+         : h('button',{type:'button',class:'btn primary',onclick:next}, skip ? 'Pular esta etapa' : 'Próxima')
+  );
+}
+function stepFieldsMissing(i){ return missing().filter(function(m){ return m.step === i; }); }
+function showErrors(list){
+  document.querySelectorAll('.field.bad').forEach(function(e){ e.classList.remove('bad'); });
+  list.forEach(function(m){
+    var w = document.querySelector('[data-fid="'+m.f.id+'"]');
+    if (w){ w.classList.add('bad'); var e = w.querySelector('.err'); if (e) e.textContent = m.msg; }
+  });
+  var first = document.querySelector('.field.bad');
+  if (first){ first.scrollIntoView({behavior:'smooth',block:'center'}); var inp = first.querySelector('input,textarea'); if (inp) setTimeout(function(){ inp.focus({preventScroll:true}); }, 250); }
+}
+function gotoField(m){ go(m.step); setTimeout(function(){ showErrors([m]); }, 60); }
+function next(){
+  var list = stepFieldsMissing(cur);
+  if (list.length){ showErrors(list); return; }
+  go(cur+1);
+}
+function go(i){
+  if (i < 0 || i >= STEPS.length) return;
+  seen[cur] = true; cur = i; view = 'step'; seen[i] = true;
+  persist(); render();
+  window.scrollTo({top:0,behavior:'auto'});
+  var m = $('main'); if (m) m.focus({preventScroll:true});
+}
+function render(){
+  wraps = []; customs.__list = [];
+  var main = $('main'); main.textContent = '';
+  if (view === 'intro') renderIntro(main);
+  else if (view === 'step') renderStep(main);
+  else if (view === 'done') renderDone(main);
+  if (view === 'step') { customs.__list.forEach(function(c){ c.update && c.update(true); }); }
+  changed();
+}
+function renderStep(main){
+  var s = STEPS[cur];
+  var card = h('section',{class:'card','aria-labelledby':'st'});
+  card.append(h('div',{class:'eyebrow',text:'Etapa '+(cur+1)+' de '+STEPS.length}), h('h1',{class:'step-title',id:'st',text:s.title}), h('p',{class:'step-intro',text:s.intro}));
+  var fl = h('div',{class:'fields'});
+  s.fields.forEach(function(f){ fl.append(buildField(f)); });
+  card.append(fl);
+  main.append(card);
+}
+
+function renderIntro(main){
+  var days = Math.ceil((DEADLINE - new Date()) / 86400000);
+  var prazoNote = days > 0 ? (days === 1 ? 'Falta 1 dia para o prazo.' : 'Faltam ' + days + ' dias para o prazo.') : 'O prazo informado já passou. Fale com a Secretaria Executiva antes de enviar.';
+  var draft = loadDraft();
+  var card = h('section',{class:'card'});
+  card.append(
+    h('div',{class:'eyebrow',text:'Rede Saúde e Clima Brasil'}),
+    h('h1',{class:'step-title',text:'Contribuições da sociedade civil para a agenda de Saúde e Clima'}),
+    h('p',null,'Prezadas e prezados membros da Rede Saúde e Clima Brasil,'),
+    h('p',null,'Este formulário reúne prioridades, propostas e experiências da sociedade civil para fortalecer a agenda de Saúde e Clima no contexto da transição de governo. As respostas serão analisadas e sistematizadas pela Secretaria Executiva da Rede no documento técnico que subsidiará as ações do Departamento de Gestão Interfederativa e Participativa — DGIP/SE/MS.'),
+    h('p',null,'Responda a partir da experiência concreta da sua organização, rede ou coletivo e de seus territórios de atuação. Se possível, construa a resposta com sua base, equipe ou coletivo. Uma prioridade bem justificada, acompanhada de evidência e proposta concreta, já constitui uma contribuição muito importante.'),
+    h('div',{class:'note'},
+      h('p',null,h('strong',null,'Tempo estimado: '),'15 a 20 minutos. A indicação de uma única prioridade é suficiente; as demais perguntas são opcionais quando assim indicado.'),
+      h('p',null,h('strong',null,'Prazo para resposta: '),'14 de dezembro de 2026, até 23h59, horário de Brasília. ' + prazoNote)
+    ),
+    h('p',{class:'fine'},'Não é necessário fazer login nem criar conta para responder. Seu progresso é salvo automaticamente neste navegador, para você continuar depois no mesmo aparelho. Este formulário não coleta e-mail automaticamente: e-mail e telefone são opcionais.'),
+    h('p',{class:'fine'},'Os dados de contato, se informados, serão utilizados exclusivamente para esclarecimentos, validação das informações e eventual convite para entrevista ou reunião. A organização poderá solicitar que sua contribuição seja apresentada de forma agregada ou anônima.')
+  );
+  var act = h('div',{class:'actions'});
+  if (draft){
+    act.append(
+      h('button',{type:'button',class:'btn primary',onclick:function(){ A = draft.A; seen = draft.seen || {}; go(Math.min(Math.max(draft.cur||0,0),STEPS.length-1)); }},'Continuar de onde parei'),
+      h('button',{type:'button',class:'btn',onclick:function(){ A = {}; seen = {}; clearDraft(); go(0); }},'Começar do zero')
+    );
+    card.append(h('div',{class:'note warn'},'Encontramos um rascunho salvo neste navegador.'), act);
+  } else {
+    act.append(h('button',{type:'button',class:'btn primary',onclick:function(){ go(0); }},'Começar'));
+    card.append(act);
+  }
+  main.append(card);
+}
+
+/* ---------------- ENVIO (fetch POST para o ENDPOINT) ---------------- */
+var submitting = false;
+function endpointOk(){ return /^https:\/\//i.test(ENDPOINT) && ENDPOINT.indexOf('COLE_AQUI') < 0; }
+
+function submit(){
+  if (submitting) return;
+  var list = missing();
+  if (list.length){ var first = list[0]; if (first.step !== cur) { gotoField(first); } else showErrors(list.filter(function(m){ return m.step === cur; })); return; }
+  submitting = true;
+  var btn = $('sendbtn'); if (btn){ btn.disabled = true; btn.textContent = 'Enviando…'; }
+  var txt = toText();
+  var payload = record();
+  payload.resposta_completa = txt;
+  payload.versao_formulario = VERSION;
+  payload.enviado_em = new Date().toISOString();
+  payload._subject = 'Nova contribuição – ' + (A.org ? String(A.org).trim() : 'sem nome');
+  payload._gotcha = ($('gotcha') && $('gotcha').value) || '';
+
+  function fail(msg){ submitting = false; doneSaved = false; doneErr = msg || ''; view = 'done'; render(); window.scrollTo({top:0,behavior:'auto'}); }
+  function ok(){
+    submitting = false; doneSaved = true; doneErr = '';
+    clearDraft(); A = {}; seen = {}; cur = 0;      /* limpa todos os campos */
+    view = 'done'; render(); window.scrollTo({top:0,behavior:'auto'});
+    var m = $('main'); if (m) m.focus({preventScroll:true});
+  }
+
+  if (!endpointOk()) { fail('o endereço de envio ainda não foi configurado no código (variável ENDPOINT)'); return; }
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
+  fetch(ENDPOINT, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json','Accept':'application/json'},
+    body: JSON.stringify(payload),
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function(r){
+    if (timer) clearTimeout(timer);
+    if (r.ok) { ok(); return; }
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      var detail = (d && (d.error || (d.errors && d.errors[0] && d.errors[0].message))) || ('código ' + r.status);
+      fail(detail);
+    });
+  }).catch(function(e){
+    if (timer) clearTimeout(timer);
+    fail(e && e.name === 'AbortError' ? 'tempo esgotado' : 'sem conexão com o serviço de envio');
+  });
+}
+
+function copyText(text, msgEl){
+  function ok(){ msgEl.textContent = 'Copiado. Cole no e-mail ou na mensagem.'; }
+  function fb(){
+    var ta = h('textarea',{style:'position:fixed;left:-9999px'}); ta.value = text; document.body.append(ta); ta.select();
+    try { document.execCommand('copy') ? ok() : (msgEl.textContent = 'Selecione o texto da caixa acima e copie.'); } catch(e){ msgEl.textContent = 'Selecione o texto da caixa acima e copie.'; }
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fb); else fb();
+}
+function renderDone(main){
+  var card = h('section',{class:'card','aria-labelledby':'dt'});
+  if (doneSaved){
+    card.append(
+      h('div',{class:'eyebrow',text:'Contribuição enviada'}),
+      h('h1',{class:'step-title',id:'dt',text:'Resposta enviada com sucesso. Obrigada pela contribuição!'}),
+      h('div',{class:'note good',role:'status'},
+        h('p',null,'Agradecemos a contribuição. As respostas serão analisadas e sistematizadas pela Secretaria Executiva da Rede Saúde e Clima Brasil para subsidiar o documento técnico dirigido ao DGIP/SE/MS. Caso você tenha autorizado contato, poderemos procurar sua organização para esclarecer ou aprofundar alguma informação.')
+      ),
+      h('p',{class:'fine'},'Os campos do formulário foram limpos. Se outra organização ou pessoa do seu coletivo quiser responder neste mesmo aparelho, use o botão abaixo.')
+    );
+    card.append(h('div',{class:'actions'}, h('button',{type:'button',class:'btn',onclick:function(){ view = 'intro'; render(); window.scrollTo({top:0,behavior:'auto'}); }},'Enviar outra resposta')));
+    main.append(card); return;
+  }
+  var txt = toText();
+  var pending = !endpointOk();
+  var msg = h('div',{class:'fine',role:'status'});
+  card.append(
+    h('div',{class:'eyebrow',text:'Falta um passo'}),
+    h('h1',{class:'step-title',id:'dt',text:'Não conseguimos enviar sua resposta agora'}),
+    h('div',{class:'note warn',role:'alert'},
+      h('p',null,'Sua resposta não se perdeu: ela continua salva neste navegador. Tente enviar de novo em instantes. Se o problema continuar, copie o texto abaixo e envie por e-mail para a Secretaria Executiva da Rede.'),
+      doneErr ? h('p',{class:'fine',text:'Detalhe técnico: ' + doneErr}) : null,
+      pending ? h('p',{class:'fine',text:'Aviso para quem administra o site: cole a URL do seu endpoint na variável ENDPOINT, no início do script do arquivo index.html.'}) : null
+    )
+  );
+  var act = h('div',{class:'actions'});
+  act.append(
+    h('button',{type:'button',class:'btn primary',onclick:function(){ view='step'; cur = STEPS.length-1; render(); }},'Voltar e tentar de novo'),
+    h('button',{type:'button',class:'btn',onclick:function(){ copyText(txt, msg); }},'Copiar resposta em texto')
+  );
+  card.append(act, msg);
+  var ro = h('textarea',{class:'ro',readonly:true,'aria-label':'Texto da resposta'}); ro.value = txt;
+  card.append(ro);
+  main.append(card);
+}
+
+render();
+})();
+</script>
+</body>
+</html>
