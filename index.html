@@ -94,8 +94,7 @@ input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,textarea:fo
 .mrow:first-child{border-top:0}
 .mname{font-weight:700;color:var(--forest)}
 .mdesc{font-size:15px;color:var(--muted);margin-bottom:9px;line-height:1.4}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-@media (min-width:640px){.seg{grid-template-columns:repeat(4,1fr)}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .seg label{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;line-height:1.25;background:#fff;min-height:46px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label:hover{border-color:#b9c9c5}
@@ -186,7 +185,7 @@ var LS_KEY = 'rscb-contribuicoes-site-v3';
 
 var RISKS = ['Enchentes, alagamentos e deslizamentos','Secas e estiagens','Ondas de calor e temperaturas extremas','Queimadas e fumaça','Poluição do ar','Problemas na qualidade ou na falta de água','Insegurança alimentar e problemas na produção de alimentos','Doenças transmitidas por vetores (como dengue e malária)','Doenças respiratórias, do coração ou outras ligadas ao clima','Impactos na saúde mental','Deslocamentos, perda de moradia ou de meios de vida','Danos ou interrupções nos serviços de saúde'];
 var NOINFO = 'Não temos informação suficiente para avaliar';
-var LEVELS = ['Alta','Média','Baixa','Não é foco da nossa atuação'];
+var LEVELS = ['Alta','Média','Baixa'];
 
 /* ======================================================================
    TEXTO EDITÁVEL: explicação dos 12 temas (etapa 4).
@@ -306,7 +305,10 @@ var STEPS = [
  ].concat(prio(1), prio(2))},
  {title:'Temas estratégicos da agenda', min:3, intro:'Estes são 12 temas que organizam a agenda de Saúde e Clima. Primeiro dê uma nota a cada um; depois escolha os três mais urgentes entre os que você marcou como “Alta”.', fields:[
    NT('temas_info', TEMAS_TEXTO),
-   CU('matriz','matrix',{label:'Qual a prioridade de cada tema para fortalecer a agenda de Saúde e Clima?',hint:'Alta: precisa de ação imediata do governo. Média: importante, mas não é o mais urgente. Baixa: pode esperar. Não é foco: não faz parte da atuação da sua organização.'}),
+   CU('matriz','matrix',{label:'Qual a prioridade de cada tema para fortalecer a agenda de Saúde e Clima?',req:true,hint:'Alta: precisa de ação imediata do governo. Média: importante, mas não é o mais urgente. Baixa: pode esperar. Dê uma nota a todos os 12 temas.',check:function(){
+     var n = COMPS.filter(function(c){ return !A['m_'+c.id]; }).length;
+     return n ? (n === 1 ? 'Falta classificar 1 tema.' : 'Faltam classificar ' + n + ' temas.') : null;
+   }}),
    CU('top3','top3',{req:true,label:'Entre os temas que você classificou como “Alta”, quais três deveriam receber atenção imediata do DGIP/SE/MS nos próximos dois anos?',hint:'A ordem em que você tocar é a ordem de prioridade: o 1º é o mais urgente. Só aparecem os temas que você marcou como Alta.',check:function(){
      var al = altaList().length;
      if (al === 0) return 'Classifique ao menos um tema como “Alta” na tabela acima para poder escolher.';
@@ -768,7 +770,7 @@ function renderIntro(main){
   hero.append(wave);
   var body = h('div',{class:'intro-body'},
     h('p',null,'Prezadas e prezados membros da Rede Saúde e Clima Brasil,'),
-    h('p',null,'Este formulário reúne prioridades, propostas e experiências da sociedade civil para fortalecer a agenda de Saúde e Clima no contexto da transição de governo. As respostas serão analisadas e sistematizadas pela Secretaria Executiva da Rede no documento técnico que subsidiará as ações do Departamento de Gestão Interfederativa e Participativa — DGIP/SE/MS.'),
+    h('p',null,'Este formulário reúne prioridades, propostas e experiências da sociedade civil para fortalecer a agenda de Saúde e Clima no contexto da transição de governo. As respostas serão sistematizadas pela Secretaria Executiva da Rede no documento técnico para apoiar as ações do Departamento de Gestão Interfederativa e Participativa — DGIP do Ministério da Saúde.'),
     h('p',null,'Responda a partir da experiência concreta da sua organização, rede ou coletivo e de seus territórios de atuação. Se possível, construa a resposta com sua base, equipe ou coletivo. Uma prioridade bem justificada, acompanhada de evidência e proposta concreta, já constitui uma contribuição muito importante.'),
     h('div',{class:'facts'},
       h('div',{class:'fact'},h('b',{text:'10 a 12 min'}),h('span',{text:'Poucos campos são obrigatórios. Uma única prioridade já basta.'})),
